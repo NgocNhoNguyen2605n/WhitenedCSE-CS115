@@ -84,6 +84,35 @@ def test_pooling_and_whitening(model_dir):
     print("  1-2. pooling + làm trắng: OK")
 
 
+def test_pooler_from_mlp(model_dir):
+    """Checkpoint kiểu BertForCL (khoá bert.* + mlp.dense.*, không pooler) → pooler = mlp.dense."""
+    import shutil
+    import torch
+    from safetensors.torch import load_file
+    from wcse_eval.encoder import Encoder
+    cl = TMP / "tiny_cl"
+    shutil.copytree(model_dir, cl)
+    sd = load_file(str(cl / "model.safetensors"))
+    (cl / "model.safetensors").unlink()
+    raw = {"bert." + k: v for k, v in sd.items() if not k.startswith("pooler")}
+    g = torch.Generator().manual_seed(5)
+    raw["mlp.dense.weight"] = torch.randn(32, 32, generator=g)
+    raw["mlp.dense.bias"] = torch.randn(32, generator=g)
+    torch.save(raw, cl / "pytorch_model.bin")
+    old = os.environ["WCSE_MODEL_OVERRIDE"]
+    os.environ["WCSE_MODEL_OVERRIDE"] = str(cl)
+    try:
+        enc = Encoder("x", "cls", device="cpu", pooler_from_mlp=True, tokenizer_id="x")
+        assert torch.equal(enc.model.pooler.dense.weight, raw["mlp.dense.weight"])
+        assert torch.equal(enc.model.embeddings.word_embeddings.weight, raw["bert.embeddings.word_embeddings.weight"]), \
+            "trọng số encoder không được nạp từ khoá bert.*"
+        assert "mlp.dense.weight" in enc.raw_keys and enc.pooler_source.startswith("mlp.dense")
+        assert enc.encode(["a man is playing"]).shape == (1, 32)
+    finally:
+        os.environ["WCSE_MODEL_OVERRIDE"] = old
+    print("  8. pooler lấy từ mlp.dense (checkpoint BertForCL): OK")
+
+
 def test_queues():
     from wcse_eval.variants import ORDER, split_queues
     q = split_queues(ORDER, 2)
@@ -98,8 +127,10 @@ def test_queues():
 def test_run_variant(model_dir, se_dir, task_path, wiki):
     from wcse_eval import run_variant
     outs = {}
-    for v in ("bert_whiten", "simcse"):
+    for v in ("bert_whiten", "simcse", "wcse_cls"):
         out = TMP / "out" / v
+        # wcse_cls cần checkpoint kiểu BertForCL (có mlp.dense) do test_pooler_from_mlp tạo
+        os.environ["WCSE_MODEL_OVERRIDE"] = str(TMP / "tiny_cl") if v == "wcse_cls" else str(model_dir)
         rc = run_variant.main(["--variant", v, "--out", str(out), "--senteval-dir", se_dir, "--task-path", str(task_path),
                                "--wiki-file", str(wiki), "--fast", "--skip-mteb", "--sts-tasks", "STSBenchmark",
                                "--transfer-tasks", "MR", "--wiki-n", "120"])
@@ -108,17 +139,18 @@ def test_run_variant(model_dir, se_dir, task_path, wiki):
         assert set(se["sts"]) == {"STSBenchmark", "avg"} and set(se["transfer"]) == {"MR", "avg"}, se
         assert all(np.isfinite(x) for x in se["sts"].values()) and 0 <= se["transfer"]["MR"] <= 100
         meta = json.loads((out / "meta.json").read_text())
-        assert meta["variant"] == v and meta["revision"] == "local-override"
+        assert meta["variant"] == v and meta["revision"] in ("local-override", "00fc045d0853c775627a15303c3889b37afbd8d7")
         ew = np.load(out / "emb_wiki.npy")
         assert ew.shape == (120, 32) and ew.dtype == np.float16 and np.isfinite(ew).all()
         n = json.loads((out / "stsb_meta.json").read_text())["n"]
         assert n == 60 and np.load(out / "emb_stsb_s1.npy").shape == (60, 32) == np.load(out / "emb_stsb_s2.npy").shape
-        assert (out / "emb_wiki_cls_raw.npy").exists() == (v == "bert_whiten")
+        assert (out / "emb_wiki_cls_raw.npy").exists() == (v in ("bert_whiten", "wcse_cls"))
         assert (out / "whitening.npz").exists() == (v == "bert_whiten")
         idx = np.load(out / "wiki_idx.npy")
         assert len(set(idx.tolist())) == 120 and np.all(np.diff(idx) > 0)
         outs[v] = idx
-    assert np.array_equal(outs["bert_whiten"], outs["simcse"]), "hai biến thể phải dùng cùng tập câu wiki"
+    os.environ["WCSE_MODEL_OVERRIDE"] = str(model_dir)
+    assert np.array_equal(outs["bert_whiten"], outs["simcse"]) and np.array_equal(outs["simcse"], outs["wcse_cls"]), "hai biến thể phải dùng cùng tập câu wiki"
     print("  3. run_variant end-to-end (SentEval STS-B + MR, embedding, meta): OK")
     return TMP / "out"
 
@@ -172,6 +204,7 @@ def main():
     wiki = make_fixtures(base)
     se_dir = senteval_dir()
     test_pooling_and_whitening(model_dir)
+    test_pooler_from_mlp(model_dir)
     test_queues()
     out_root = test_run_variant(model_dir, se_dir, base, wiki)
     test_analyze(out_root)

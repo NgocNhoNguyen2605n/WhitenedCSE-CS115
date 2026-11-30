@@ -67,8 +67,13 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     timing = {}
-    enc = Encoder(v["model_id"], v["pooling"])
-    meta = dict(variant=a.variant, **v, revision=_revision(v["model_id"]), smoke=a.smoke)
+    enc = Encoder(v["model_id"], v["pooling"], subfolder=v.get("subfolder"), revision=v.get("revision"),
+                  tokenizer_id=v.get("tokenizer_id"), pooler_from_mlp=v.get("pooler_from_mlp", False))
+    print(f"STEP | {a.variant} | thiết bị {enc.device} | "
+          f"{torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'không có GPU'}", flush=True)
+    meta = dict(variant=a.variant, **v, smoke=a.smoke)
+    meta["revision"] = v.get("revision") or _revision(v["model_id"])
+    meta["pooler_source"] = enc.pooler_source
 
     wiki_n = a.wiki_n or (500 if a.smoke else 20000)
     wiki_sents, wiki_idx = dump_embeddings.load_wiki(a.wiki_file, n=wiki_n)
@@ -77,6 +82,7 @@ def main(argv=None):
         np.savez(out / "whitening.npz", mu=mu, W=W)
         meta["whitening_fit"] = f"{len(wiki_sents)} câu wiki (cùng tập với emb_wiki)"
     timing["load_fit"] = round(time.time() - t0, 1)
+    print(f"STEP | {a.variant} | tải mô hình + fit: {timing['load_fit']} s", flush=True)
 
     sts = a.sts_tasks.split(",") if a.sts_tasks else (["STSBenchmark"] if a.smoke else run_senteval.STS_TASKS)
     tr = a.transfer_tasks.split(",") if a.transfer_tasks is not None else ([] if a.smoke else run_senteval.TRANSFER_TASKS)
@@ -85,6 +91,7 @@ def main(argv=None):
     se = run_senteval.run(enc, a.senteval_dir, a.task_path, sts, tr, fast=a.fast)
     (out / "senteval.json").write_text(json.dumps(se, ensure_ascii=False, indent=1))
     timing["senteval"] = round(time.time() - t1, 1)
+    print(f"STEP | {a.variant} | SentEval: {timing['senteval']} s", flush=True)
     print(f"RESULT | {a.variant} | STS {se['sts']} | transfer {se['transfer']}", flush=True)
 
     if not a.skip_mteb:
@@ -94,6 +101,7 @@ def main(argv=None):
         mt = run_mteb.run(enc, a.variant, out, tasks=tasks, revision=meta["revision"])
         (out / "mteb.json").write_text(json.dumps(mt, ensure_ascii=False, indent=1))
         timing["mteb"] = round(time.time() - t1, 1)
+        print(f"STEP | {a.variant} | MTEB: {timing['mteb']} s", flush=True)
         print(f"RESULT | {a.variant} | MTEB {mt}", flush=True)
 
     t1 = time.time()
@@ -101,8 +109,11 @@ def main(argv=None):
     save_raw = v["whiten"] or v["pooling"] != "cls_before_pooler"
     dump_embeddings.dump(enc, out, wiki_sents, wiki_idx, stsb, save_cls_raw=save_raw)
     timing["dump"] = round(time.time() - t1, 1)
+    print(f"STEP | {a.variant} | embedding: {timing['dump']} s", flush=True)
 
     meta["checkpoint"] = _checkpoint_diag(enc)
+    if getattr(enc, "raw_keys", None):
+        meta["checkpoint"]["raw_keys_ngoai_encoder"] = enc.raw_keys
     meta["timing_sec"] = timing
     meta["env"] = dict(python=platform.python_version(), torch=torch.__version__,
                        transformers=__import__("transformers").__version__,
