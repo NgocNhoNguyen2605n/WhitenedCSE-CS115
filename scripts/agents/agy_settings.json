@@ -1,0 +1,6 @@
+{"permissions": {"allow": ["command(git)", "command(python3)", "command(python)", "command(pytest)", "command(node)", "command(npm test)", "command(bash)", "command(sh)",
+                           "command(cat)", "command(ls)", "command(grep)", "command(rg)", "command(head)", "command(tail)", "command(wc)", "command(sed)", "command(awk)", "command(find)",
+                           "command(which)", "command(echo)", "command(printf)", "command(mkdir)", "command(cp)", "command(mv)", "command(touch)", "command(cd)", "command(env)",
+                           "command(sort)", "command(uniq)", "command(diff)", "command(test)", "command(true)", "command(sleep)", "command(jq)", "command(xargs)",
+                           "mcp(canva_canva/*)"],
+                 "deny": ["command(git push)", "command(gh)", "command(kaggle)", "command(curl)", "command(wget)", "command(colab)", "command(rm -rf /)", "command(sudo)"]}}

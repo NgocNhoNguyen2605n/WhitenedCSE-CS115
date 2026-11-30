@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Điểm vào của notebook Kaggle nnnho2605/whitenedcse-cs115: ô cuối chạy `bash kaggle_job.sh` với JOB=... (Hub ghi đè env).
+# Notebook clone repo này lúc chạy, nên đổi file này (và push) là đổi thí nghiệm.
+#
+# Jobs:
+#   smoke   GPU, python, token có hay không. ~1 phút.
+set -euo pipefail
+cd "$(dirname "$0")"
+JOB=${JOB:-smoke}
+echo "JOB | $JOB | commit $(git rev-parse --short HEAD) | GITHUB_TOKEN: $([ -n "${GITHUB_TOKEN:-}" ] && echo yes || echo no) | HF_TOKEN: $([ -n "${HF_TOKEN:-}" ] && echo yes || echo no)"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
+
+case "$JOB" in
+  smoke)
+    python --version
+    python -c "import torch, transformers; n = torch.cuda.device_count(); print('SMOKE | torch', torch.__version__, '| transformers', transformers.__version__, '| cuda', n, [torch.cuda.get_device_name(i) for i in range(n)])"
+    echo "SMOKE | done";;
+  *) echo "unknown JOB=$JOB"; exit 2;;
+esac
