@@ -1,0 +1,789 @@
+{
+ "A0": {
+  "N": 128,
+  "so_lan": 10,
+  "ket_qua": {
+   "thô": {
+    "cos_tb": 0.6091,
+    "l_uniform": -1.4727,
+    "hang_hieu_dung": 33.8583
+   },
+   "trừ trung bình": {
+    "cos_tb": -0.0077,
+    "l_uniform": -3.599,
+    "hang_hieu_dung": 33.8583
+   },
+   "ZCA toàn phần (Σ thật)": {
+    "cos_tb": -0.0001,
+    "l_uniform": -3.9901,
+    "hang_hieu_dung": 116.8513
+   },
+   "SGW g=2": {
+    "cos_tb": -0.0077,
+    "l_uniform": -3.7411,
+    "hang_hieu_dung": 44.6466
+   },
+   "SGW g=6": {
+    "cos_tb": -0.0078,
+    "l_uniform": -3.8489,
+    "hang_hieu_dung": 57.2932
+   },
+   "SGW g=24": {
+    "cos_tb": -0.0078,
+    "l_uniform": -3.9738,
+    "hang_hieu_dung": 87.7154
+   },
+   "SGW g=96": {
+    "cos_tb": -0.0079,
+    "l_uniform": -4.0275,
+    "hang_hieu_dung": 122.7126
+   },
+   "SGW g=768": {
+    "cos_tb": -0.0079,
+    "l_uniform": -4.0315,
+    "hang_hieu_dung": 127.0
+   }
+  }
+ },
+ "A1": {
+  "so_sanh_phep_lam_trang": {
+   "PCA": {
+    "loi_trang": 5.1866406440847414e-14,
+    "cos_tb_voi_goc": 0.0016192130898086462,
+    "tuong_quan_cheo_trace": 1.1464576240540238
+   },
+   "ZCA": {
+    "loi_trang": 5.2460261454619904e-14,
+    "cos_tb_voi_goc": 0.6065571050574667,
+    "tuong_quan_cheo_trace": 450.57144264499664
+   },
+   "ZCA·Q (quay ngẫu nhiên)": {
+    "loi_trang": 5.265319771898514e-14,
+    "cos_tb_voi_goc": 0.00044293403492024933,
+    "tuong_quan_cheo_trace": 0.34957405117888873
+   }
+  },
+  "doi_truc_giua_hai_batch": {
+   "PCA": {
+    "tq_co_dau": -0.0007087980101216087,
+    "tq_tri_tuyet_doi": 0.13341390953823676
+   },
+   "ZCA": {
+    "tq_co_dau": 0.9257231998140802,
+    "tq_tri_tuyet_doi": 0.9257231998140802
+   }
+  },
+  "ghi_chu": "d=64, batch 256, 20 cặp batch, trị riêng xếp cặp gần bằng nhau"
+ },
+ "A3_khong_lam_trang": 7.571531439786614,
+ "A1_tong_can_lambda": 452.1931984512509,
+ "A2": {
+  "N=64": [
+   {
+    "g": 2,
+    "hang_tb": 2.0,
+    "hang_toi_da": 2,
+    "so_dieu_kien": 1.9550711596235022,
+    "loi_trong_batch": 6.736899109794663,
+    "loi_ngoai_batch": 6.16267451766759
+   },
+   {
+    "g": 3,
+    "hang_tb": 3.0,
+    "hang_toi_da": 3,
+    "so_dieu_kien": 2.9085999630150345,
+    "loi_trong_batch": 6.061278832585223,
+    "loi_ngoai_batch": 6.3264545385197275
+   },
+   {
+    "g": 6,
+    "hang_tb": 6.0,
+    "hang_toi_da": 6,
+    "so_dieu_kien": 6.429813349047498,
+    "loi_trong_batch": 5.335106322643708,
+    "loi_ngoai_batch": 5.5596962907152205
+   },
+   {
+    "g": 12,
+    "hang_tb": 12.0,
+    "hang_toi_da": 12,
+    "so_dieu_kien": 22.77392139801502,
+    "loi_trong_batch": 4.5694990441280146,
+    "loi_ngoai_batch": 4.405280685229807
+   },
+   {
+    "g": 24,
+    "hang_tb": 24.0,
+    "hang_toi_da": 24,
+    "so_dieu_kien": 82.17878825608392,
+    "loi_trong_batch": 3.841193215913742,
+    "loi_ngoai_batch": 5.083372873285762
+   },
+   {
+    "g": 48,
+    "hang_tb": 48.0,
+    "hang_toi_da": 48,
+    "so_dieu_kien": 1676.8668843939581,
+    "loi_trong_batch": 3.418787681431951,
+    "loi_ngoai_batch": 13.643582635871866
+   },
+   {
+    "g": 96,
+    "hang_tb": 63.0,
+    "hang_toi_da": 63,
+    "so_dieu_kien": 2.469596963391001e+301,
+    "loi_trong_batch": 2.2219386066805127,
+    "loi_ngoai_batch": 34521.1188777215
+   },
+   {
+    "g": 192,
+    "hang_tb": 63.0,
+    "hang_toi_da": 63,
+    "so_dieu_kien": 4.355346343585132e+301,
+    "loi_trong_batch": 1.286943473474212,
+    "loi_ngoai_batch": 62567.48241314234
+   },
+   {
+    "g": 384,
+    "hang_tb": 63.0,
+    "hang_toi_da": 63,
+    "so_dieu_kien": 8.748738087596812e+301,
+    "loi_trong_batch": 0.9999991177268653,
+    "loi_ngoai_batch": 74438.59541809713
+   },
+   {
+    "g": 768,
+    "hang_tb": 63.0,
+    "hang_toi_da": 63,
+    "so_dieu_kien": 2.3315315452127116e+302,
+    "loi_trong_batch": 0.9581068572976078,
+    "loi_ngoai_batch": 80832.41128693703
+   }
+  ],
+  "N=128": [
+   {
+    "g": 2,
+    "hang_tb": 2.0,
+    "hang_toi_da": 2,
+    "so_dieu_kien": 1.7927532682168967,
+    "loi_trong_batch": 6.145417808361953,
+    "loi_ngoai_batch": 6.347487199339649
+   },
+   {
+    "g": 3,
+    "hang_tb": 3.0,
+    "hang_toi_da": 3,
+    "so_dieu_kien": 2.6765432535583162,
+    "loi_trong_batch": 5.808179006556453,
+    "loi_ngoai_batch": 5.989926858849684
+   },
+   {
+    "g": 6,
+    "hang_tb": 6.0,
+    "hang_toi_da": 6,
+    "so_dieu_kien": 5.811434287035944,
+    "loi_trong_batch": 4.977180862236823,
+    "loi_ngoai_batch": 4.948273002019623
+   },
+   {
+    "g": 12,
+    "hang_tb": 12.0,
+    "hang_toi_da": 12,
+    "so_dieu_kien": 13.793429644966244,
+    "loi_trong_batch": 4.067112477078248,
+    "loi_ngoai_batch": 4.204168789857422
+   },
+   {
+    "g": 24,
+    "hang_tb": 24.0,
+    "hang_toi_da": 24,
+    "so_dieu_kien": 40.87555083305101,
+    "loi_trong_batch": 3.2800520311864054,
+    "loi_ngoai_batch": 3.5850355852630713
+   },
+   {
+    "g": 48,
+    "hang_tb": 48.0,
+    "hang_toi_da": 48,
+    "so_dieu_kien": 211.59946502760812,
+    "loi_trong_batch": 2.697431268585681,
+    "loi_ngoai_batch": 3.7975968490970473
+   },
+   {
+    "g": 96,
+    "hang_tb": 96.0,
+    "hang_toi_da": 96,
+    "so_dieu_kien": 4317.827431261372,
+    "loi_trong_batch": 2.330348096290861,
+    "loi_ngoai_batch": 11.21872194322104
+   },
+   {
+    "g": 192,
+    "hang_tb": 127.0,
+    "hang_toi_da": 127,
+    "so_dieu_kien": 4.757598230869982e+301,
+    "loi_trong_batch": 1.5240210889672472,
+    "loi_ngoai_batch": 22870.070504746313
+   },
+   {
+    "g": 384,
+    "hang_tb": 127.0,
+    "hang_toi_da": 127,
+    "so_dieu_kien": 9.177527076989298e+301,
+    "loi_trong_batch": 0.9999942778937053,
+    "loi_ngoai_batch": 38217.772391776234
+   },
+   {
+    "g": 768,
+    "hang_tb": 127.0,
+    "hang_toi_da": 127,
+    "so_dieu_kien": 1.7702857352586948e+302,
+    "loi_trong_batch": 0.9135838312269354,
+    "loi_ngoai_batch": 46655.44212772348
+   }
+  ],
+  "N=384": [
+   {
+    "g": 2,
+    "hang_tb": 2.0,
+    "hang_toi_da": 2,
+    "so_dieu_kien": 1.8013506763195903,
+    "loi_trong_batch": 6.1422223882401354,
+    "loi_ngoai_batch": 5.950256661470694
+   },
+   {
+    "g": 3,
+    "hang_tb": 3.0,
+    "hang_toi_da": 3,
+    "so_dieu_kien": 2.6635297803918596,
+    "loi_trong_batch": 5.694833177238827,
+    "loi_ngoai_batch": 5.528357434046053
+   },
+   {
+    "g": 6,
+    "hang_tb": 6.0,
+    "hang_toi_da": 6,
+    "so_dieu_kien": 5.346221346550017,
+    "loi_trong_batch": 4.735681219992755,
+    "loi_ngoai_batch": 4.597927020502962
+   },
+   {
+    "g": 12,
+    "hang_tb": 12.0,
+    "hang_toi_da": 12,
+    "so_dieu_kien": 11.926987907794242,
+    "loi_trong_batch": 3.759610191701732,
+    "loi_ngoai_batch": 3.722968898476321
+   },
+   {
+    "g": 24,
+    "hang_tb": 24.0,
+    "hang_toi_da": 24,
+    "so_dieu_kien": 29.985179154938496,
+    "loi_trong_batch": 2.87932779345817,
+    "loi_ngoai_batch": 2.9564301221240292
+   },
+   {
+    "g": 48,
+    "hang_tb": 48.0,
+    "hang_toi_da": 48,
+    "so_dieu_kien": 93.43105013231705,
+    "loi_trong_batch": 2.2074536269479696,
+    "loi_ngoai_batch": 2.3405363654345046
+   },
+   {
+    "g": 96,
+    "hang_tb": 96.0,
+    "hang_toi_da": 96,
+    "so_dieu_kien": 359.042424337833,
+    "loi_trong_batch": 1.702903808099763,
+    "loi_ngoai_batch": 2.174420110371876
+   },
+   {
+    "g": 192,
+    "hang_tb": 192.0,
+    "hang_toi_da": 192,
+    "so_dieu_kien": 2381.087388178984,
+    "loi_trong_batch": 1.3235652992121318,
+    "loi_ngoai_batch": 3.1645011946774293
+   },
+   {
+    "g": 384,
+    "hang_tb": 383.0,
+    "hang_toi_da": 383,
+    "so_dieu_kien": 5.011668834580424e+301,
+    "loi_trong_batch": 0.9951032314813668,
+    "loi_ngoai_batch": 1269.188491737731
+   },
+   {
+    "g": 768,
+    "hang_tb": 383.0,
+    "hang_toi_da": 383,
+    "so_dieu_kien": 1.751870086429151e+302,
+    "loi_trong_batch": 0.7080268969636457,
+    "loi_ngoai_batch": 16009.577309336077
+   }
+  ]
+ },
+ "A3_xap_xi": [
+  {
+   "g": 2,
+   "loi_xap_xi": 5.927199681151938
+  },
+  {
+   "g": 3,
+   "loi_xap_xi": 5.4755863622014305
+  },
+  {
+   "g": 6,
+   "loi_xap_xi": 4.55550092844629
+  },
+  {
+   "g": 12,
+   "loi_xap_xi": 3.5746114776634057
+  },
+  {
+   "g": 24,
+   "loi_xap_xi": 2.678799396775468
+  },
+  {
+   "g": 48,
+   "loi_xap_xi": 1.9535411883243572
+  },
+  {
+   "g": 96,
+   "loi_xap_xi": 1.381958352902929
+  },
+  {
+   "g": 192,
+   "loi_xap_xi": 0.9286738047635998
+  },
+  {
+   "g": 384,
+   "loi_xap_xi": 0.5454882902163671
+  },
+  {
+   "g": 768,
+   "loi_xap_xi": 4.711912911560869e-14
+  }
+ ],
+ "A3_cau_truc": [
+  {
+   "g": 2,
+   "ke_khong_hv": 0.9185586535436916,
+   "ke_co_hv": 1.5822430924579958,
+   "xa_khong_hv": 0.8000000000000002,
+   "xa_co_hv": 0.7985390798662766,
+   "loi_khong_lam_trang_ke": 1.5874507866387548,
+   "loi_khong_lam_trang_xa": 0.8000000000000002
+  },
+  {
+   "g": 6,
+   "ke_khong_hv": 0.4168026988827186,
+   "ke_co_hv": 1.559731111808325,
+   "xa_khong_hv": 0.8000000000000002,
+   "xa_co_hv": 0.7987486404744725,
+   "loi_khong_lam_trang_ke": 1.5874507866387548,
+   "loi_khong_lam_trang_xa": 0.8000000000000002
+  },
+  {
+   "g": 8,
+   "ke_khong_hv": 9.92810099460863e-16,
+   "ke_co_hv": 1.5506103712818473,
+   "xa_khong_hv": 0.8000000000000002,
+   "xa_co_hv": 0.796449195897091,
+   "loi_khong_lam_trang_ke": 1.5874507866387548,
+   "loi_khong_lam_trang_xa": 0.8000000000000002
+  },
+  {
+   "g": 24,
+   "ke_khong_hv": 9.810057761354983e-16,
+   "ke_co_hv": 1.465765038103792,
+   "xa_khong_hv": 0.8000000000000002,
+   "xa_co_hv": 0.7892934708342985,
+   "loi_khong_lam_trang_ke": 1.5874507866387548,
+   "loi_khong_lam_trang_xa": 0.8000000000000002
+  },
+  {
+   "g": 96,
+   "ke_khong_hv": 1.3422401556371062e-15,
+   "ke_co_hv": 1.1315802659132368,
+   "xa_khong_hv": 0.8000000000000002,
+   "xa_co_hv": 0.7485370824374347,
+   "loi_khong_lam_trang_ke": 1.5874507866387548,
+   "loi_khong_lam_trang_xa": 0.8000000000000002
+  }
+ ],
+ "A3_xac_suat_chung_nhom": [
+  {
+   "g": 2,
+   "thuc_nghiem": 0.0009,
+   "ly_thuyet": 0.001303780964797914,
+   "log10_so_cach_chia": 941.3600953151354
+  },
+  {
+   "g": 6,
+   "thuc_nghiem": 0.0069,
+   "ly_thuyet": 0.00651890482398957,
+   "log10_so_cach_chia": 1302.9363529139187
+  },
+  {
+   "g": 24,
+   "thuc_nghiem": 0.0275,
+   "ly_thuyet": 0.02998696219035202,
+   "log10_so_cach_chia": 1087.4743193583658
+  },
+  {
+   "g": 96,
+   "thuc_nghiem": 0.123,
+   "ly_thuyet": 0.12385919165580182,
+   "log10_so_cach_chia": 679.6845868259496
+  }
+ ],
+ "A4": {
+  "sigma=0.0": {
+   "khong_lam_trang": {
+    "g=2": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0077,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=6": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0076,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=24": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0077,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=96": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0076,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    }
+   },
+   "GW_khong_hv": {
+    "g=2": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0078,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=6": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0078,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=24": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0078,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=96": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0079,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    }
+   },
+   "SGW_chung_hv": {
+    "g=2": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0078,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=6": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0078,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=24": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0078,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    },
+    "g=96": {
+     "cos_duong": 1.0,
+     "cos_am": -0.0079,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.0
+    }
+   },
+   "SGW_rieng_hv": {
+    "g=2": {
+     "cos_duong": 0.985,
+     "cos_am": -0.0076,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.173
+    },
+    "g=6": {
+     "cos_duong": 0.9481,
+     "cos_am": -0.0074,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3221
+    },
+    "g=24": {
+     "cos_duong": 0.8927,
+     "cos_am": -0.007,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.4632
+    },
+    "g=96": {
+     "cos_duong": 0.7805,
+     "cos_am": -0.0061,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.6623
+    }
+   }
+  },
+  "sigma=0.3": {
+   "khong_lam_trang": {
+    "g=2": {
+     "cos_duong": 0.9529,
+     "cos_am": -0.0073,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3153
+    },
+    "g=6": {
+     "cos_duong": 0.9531,
+     "cos_am": -0.0073,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3147
+    },
+    "g=24": {
+     "cos_duong": 0.954,
+     "cos_am": -0.0074,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3113
+    },
+    "g=96": {
+     "cos_duong": 0.9532,
+     "cos_am": -0.0073,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3142
+    }
+   },
+   "GW_khong_hv": {
+    "g=2": {
+     "cos_duong": 0.9473,
+     "cos_am": -0.0073,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.323
+    },
+    "g=6": {
+     "cos_duong": 0.9399,
+     "cos_am": -0.0073,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3455
+    },
+    "g=24": {
+     "cos_duong": 0.9171,
+     "cos_am": -0.0072,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.4066
+    },
+    "g=96": {
+     "cos_duong": 0.8338,
+     "cos_am": -0.0066,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.5759
+    }
+   },
+   "SGW_chung_hv": {
+    "g=2": {
+     "cos_duong": 0.9472,
+     "cos_am": -0.0073,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3233
+    },
+    "g=6": {
+     "cos_duong": 0.9401,
+     "cos_am": -0.0073,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.345
+    },
+    "g=24": {
+     "cos_duong": 0.9174,
+     "cos_am": -0.0072,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.406
+    },
+    "g=96": {
+     "cos_duong": 0.8358,
+     "cos_am": -0.0066,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.5725
+    }
+   },
+   "SGW_rieng_hv": {
+    "g=2": {
+     "cos_duong": 0.9341,
+     "cos_am": -0.0072,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.3622
+    },
+    "g=6": {
+     "cos_duong": 0.8968,
+     "cos_am": -0.007,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.4543
+    },
+    "g=24": {
+     "cos_duong": 0.8304,
+     "cos_am": -0.0065,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.5824
+    },
+    "g=96": {
+     "cos_duong": 0.7001,
+     "cos_am": -0.0055,
+     "top1": 1.0,
+     "nhieu_tuong_doi": 0.7741
+    }
+   }
+  }
+ },
+ "A5": {
+  "s_duong": [
+   0.9,
+   0.7,
+   0.5
+  ],
+  "tau": 0.05,
+  "dao_ham_theo_s_p": {
+   "Eq7 (code: tổng CE từng bản)": [
+    -0.1619,
+    -6.1655,
+    -19.2105
+   ],
+   "Eq8 đúng như in": [
+    19.4843,
+    0.7164,
+    19.6403
+   ],
+   "Eq8 bỏ dấu trừ (SupCon-in)": [
+    -0.1561,
+    -0.0029,
+    -0.0001
+   ],
+   "Eq8 đổi dấu số hạng đầu (min mềm)": [
+    19.4711,
+    -0.0029,
+    -19.6273
+   ]
+  },
+  "jensen": {
+   "so_lan_vi_pham": 0,
+   "chenh_trung_binh": 9.02790040762836
+  }
+ },
+ "A6": {
+  "kiem_tra_sai_phan": {
+   "autograd_style": 6.615696899192678e-09,
+   "on_dinh": 6.615696925885165e-09
+  },
+  "theo_khoang_cach_tri_rieng": [
+   {
+    "khoang_cach": 0.1,
+    "autograd_style_float32": 6.426351302485587e-07,
+    "autograd_style_float64": 2.157322037296648e-15,
+    "on_dinh_float32": 1.0594093792123706e-07,
+    "on_dinh_float64": 0.0
+   },
+   {
+    "khoang_cach": 0.01,
+    "autograd_style_float32": 8.931046260351291e-06,
+    "autograd_style_float64": 2.888458990536008e-14,
+    "on_dinh_float32": 1.5483742462638838e-07,
+    "on_dinh_float64": 0.0
+   },
+   {
+    "khoang_cach": 0.001,
+    "autograd_style_float32": 0.0001683931568277135,
+    "autograd_style_float64": 2.897944384493639e-13,
+    "on_dinh_float32": 2.2816280711217357e-07,
+    "on_dinh_float64": 0.0
+   },
+   {
+    "khoang_cach": 0.0001,
+    "autograd_style_float32": 0.002269642346600958,
+    "autograd_style_float64": 7.958073275119351e-13,
+    "on_dinh_float32": 1.1555548699757759e-07,
+    "on_dinh_float64": 0.0
+   },
+   {
+    "khoang_cach": 1e-05,
+    "autograd_style_float32": 0.014172947293157014,
+    "autograd_style_float64": 9.281938836425115e-12,
+    "on_dinh_float32": 1.586017060206027e-07,
+    "on_dinh_float64": 0.0
+   },
+   {
+    "khoang_cach": 1e-06,
+    "autograd_style_float32": 0.17294838029491938,
+    "autograd_style_float64": 8.814285319329725e-11,
+    "on_dinh_float32": 1.0765260598920252e-07,
+    "on_dinh_float64": 0.0
+   },
+   {
+    "khoang_cach": 1e-07,
+    "autograd_style_float32": 0.6765042638731376,
+    "autograd_style_float64": 2.176834990589074e-09,
+    "on_dinh_float32": 1.6522111199993706e-07,
+    "on_dinh_float64": 0.0
+   },
+   {
+    "khoang_cach": 0.0,
+    "autograd_style_float32": 1.2112702293271795,
+    "autograd_style_float64": 0.05386935270396068,
+    "on_dinh_float32": 1.5379750401233906e-07,
+    "on_dinh_float64": 0.0
+   }
+  ],
+  "theo_lambda_min": [
+   {
+    "lambda_min": 0.1,
+    "chuan_gradient": 8.97922189420299
+   },
+   {
+    "lambda_min": 0.01,
+    "chuan_gradient": 255.8453530988912
+   },
+   {
+    "lambda_min": 0.001,
+    "chuan_gradient": 8079.054672181726
+   },
+   {
+    "lambda_min": 0.0001,
+    "chuan_gradient": 255478.2007717722
+   },
+   {
+    "lambda_min": 1e-05,
+    "chuan_gradient": 8078928.790022394
+   },
+   {
+    "lambda_min": 1e-06,
+    "chuan_gradient": 255478159.89637902
+   }
+  ]
+ },
+ "cau_hinh": {
+  "d": 768,
+  "eps": 1e-05,
+  "tau": 0.05,
+  "seed": 2023,
+  "pho": "λ_i ∝ i^-1.2, trung bình 1",
+  "cone": 1.5
+ }
+}
