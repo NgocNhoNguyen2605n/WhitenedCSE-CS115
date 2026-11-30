@@ -40,7 +40,7 @@ Mục tiêu:
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
 | A | Thí nghiệm số: PCA/ZCA, làm trắng theo nhóm, hoán vị, các dạng loss, gradient qua phân rã trị riêng | Xong — [kết quả](experiments/A_mo_phong_so/KET_QUA.md) |
-| B | Chấm 6 biến thể mô hình có sẵn (STS, chuyển giao, MTEB nhỏ) và phân tích hình học | Đang chạy |
+| B | Chấm 6 biến thể mô hình có sẵn (STS, chuyển giao, MTEB nhỏ) và phân tích hình học | Xong — [kết quả](experiments/B_mo_hinh_co_san/KET_QUA.md) |
 | C | Tự cài lại, huấn luyện 3 seed, ablation | Chưa làm |
 | D | Sáng tạo: làm trắng Newton–Schulz, phép quay trực giao ngẫu nhiên | Chưa làm |
 

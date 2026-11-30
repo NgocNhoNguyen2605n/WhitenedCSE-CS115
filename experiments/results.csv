@@ -1,1 +1,7 @@
 run_id,date,stage,variant,model,pooling,sts_avg,transfer_avg,source,note
+2026-11-30_b-eval,2026-11-30,B,bert_cls,bert-base-uncased@86b5e093,cls_before_pooler,31.39,86.1,kaggle:nnnho2605/whitenedcse-cs115 v8 (commit 50b9d98),MTEB6 avg 22.2; release b-eval
+2026-11-30_b-eval,2026-11-30,B,bert_avgfl,bert-base-uncased@86b5e093,avg_first_last,60.73,85.89,kaggle:nnnho2605/whitenedcse-cs115 v8 (commit 50b9d98),MTEB6 avg 47.68; release b-eval
+2026-11-30_b-eval,2026-11-30,B,bert_whiten,bert-base-uncased@86b5e093,avg_first_last+whiten,61.75,84.6,kaggle:nnnho2605/whitenedcse-cs115 v9 (commit 50b9d98),MTEB6 avg 51.58; release b-eval
+2026-11-30_b-eval,2026-11-30,B,simcse,princeton-nlp/unsup-simcse-bert-base-uncased@218baf6b,cls_before_pooler,76.25,85.82,kaggle:nnnho2605/whitenedcse-cs115 v9 (commit 50b9d98),MTEB6 avg 56.17; release b-eval
+2026-11-30_b-eval,2026-11-30,B,wcse_cbp,SupstarZh/whitenedcse-bert-base@00fc045d,cls_before_pooler,78.51,85.93,kaggle:nnnho2605/whitenedcse-cs115 v10 (commit 50b9d98),MTEB6 avg 59.48; release b-eval
+2026-11-30_b-eval,2026-11-30,B,wcse_cls,SupstarZh/whitenedcse-bert-base@00fc045d,cls,78.22,85.2,kaggle:nnnho2605/whitenedcse-cs115 v10 (commit 50b9d98),MTEB6 avg 58.35; release b-eval

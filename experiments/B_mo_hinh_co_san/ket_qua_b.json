@@ -1,0 +1,723 @@
+{
+ "bert_cls": {
+  "senteval": {
+   "sts": {
+    "STS12": 21.53,
+    "STS13": 32.11,
+    "STS14": 21.28,
+    "STS15": 37.89,
+    "STS16": 44.24,
+    "STSBenchmark": 20.29,
+    "SICKRelatedness": 42.42,
+    "avg": 31.39
+   },
+   "transfer": {
+    "MR": 81.83,
+    "CR": 87.39,
+    "SUBJ": 95.48,
+    "MPQA": 88.21,
+    "SST2": 86.49,
+    "TREC": 91.0,
+    "MRPC": 72.29,
+    "avg": 86.1
+   }
+  },
+  "mteb": {
+   "STSBenchmark": 20.3,
+   "Banking77Classification": 50.8,
+   "TwentyNewsgroupsClustering": 16.16,
+   "SciFact": 0.89,
+   "AskUbuntuDupQuestions": 41.38,
+   "SprintDuplicateQuestions": 3.65,
+   "avg": 22.2
+  },
+  "meta": {
+   "variant": "bert_cls",
+   "model_id": "bert-base-uncased",
+   "pooling": "cls_before_pooler",
+   "whiten": false,
+   "smoke": false,
+   "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+   "pooler_source": null,
+   "checkpoint": {
+    "keys": [
+     "pooler.dense.weight",
+     "pooler.dense.bias"
+    ]
+   },
+   "timing_sec": {
+    "load_fit": 7.2,
+    "senteval": 8877.9,
+    "mteb": 795.0,
+    "dump": 117.9
+   },
+   "env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "mteb": "2.27.14"
+   },
+   "simcse_commit": "102d4506f1c7b516948698c392954756e6269492",
+   "repo_commit": "50b9d98"
+  },
+  "hinh_hoc": {
+   "align": 0.16461015942244103,
+   "so_cap_duong": 602,
+   "uniform": -1.2533997816382376,
+   "cos_tb": 0.6542745423982405,
+   "hang_hieu_dung": 150.35315843622755,
+   "ti_le_top1": 0.13269409444693928,
+   "ti_le_top10": 0.3591897959213429
+  },
+  "tuong_quan_kenh": {
+   "ke_nhau": 0.11301827163190817,
+   "moi_cap": 0.1101740666480238,
+   "trong_khoi_g2": 0.1175188789719649,
+   "ngau_nhien_g2": 0.11466409246459841,
+   "trong_khoi_g6": 0.11157868501020043,
+   "ngau_nhien_g6": 0.11083143621515486,
+   "trong_khoi_g24": 0.11051572012117546,
+   "ngau_nhien_g24": 0.10976855847814102,
+   "trong_khoi_g96": 0.11010265023066046,
+   "ngau_nhien_g96": 0.11002401066654474
+  },
+  "lam_trang_khoi": {
+   "khong_lam_trang": 4.478766935434795,
+   "g2_khong_hoan_vi": 3.6745398630277877,
+   "g2_co_hoan_vi": 3.704223132613504,
+   "g6_khong_hoan_vi": 3.083074597099613,
+   "g6_co_hoan_vi": 3.096707002722858,
+   "g24_khong_hoan_vi": 2.169366472354127,
+   "g24_co_hoan_vi": 2.1679453452068698,
+   "g96_khong_hoan_vi": 1.3639678012110192,
+   "g96_co_hoan_vi": 1.3631931727159126,
+   "g384_khong_hoan_vi": 0.6248661590914732,
+   "g384_co_hoan_vi": 0.6248992869578112,
+   "g768_khong_hoan_vi": 0.03556720468877806,
+   "g768_co_hoan_vi": 0.03556720468878703
+  }
+ },
+ "bert_avgfl": {
+  "senteval": {
+   "sts": {
+    "STS12": 45.09,
+    "STS13": 64.3,
+    "STS14": 54.56,
+    "STS15": 70.52,
+    "STS16": 67.87,
+    "STSBenchmark": 59.05,
+    "SICKRelatedness": 63.75,
+    "avg": 60.73
+   },
+   "transfer": {
+    "MR": 80.98,
+    "CR": 86.57,
+    "SUBJ": 95.19,
+    "MPQA": 89.41,
+    "SST2": 84.95,
+    "TREC": 90.4,
+    "MRPC": 73.74,
+    "avg": 85.89
+   }
+  },
+  "mteb": {
+   "STSBenchmark": 59.04,
+   "Banking77Classification": 70.75,
+   "TwentyNewsgroupsClustering": 24.67,
+   "SciFact": 19.32,
+   "AskUbuntuDupQuestions": 48.64,
+   "SprintDuplicateQuestions": 63.69,
+   "avg": 47.68
+  },
+  "meta": {
+   "variant": "bert_avgfl",
+   "model_id": "bert-base-uncased",
+   "pooling": "avg_first_last",
+   "whiten": false,
+   "smoke": false,
+   "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+   "pooler_source": null,
+   "checkpoint": {
+    "keys": [
+     "pooler.dense.weight",
+     "pooler.dense.bias"
+    ]
+   },
+   "timing_sec": {
+    "load_fit": 7.2,
+    "senteval": 8547.3,
+    "mteb": 871.3,
+    "dump": 124.7
+   },
+   "env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "mteb": "2.27.14"
+   },
+   "simcse_commit": "102d4506f1c7b516948698c392954756e6269492",
+   "repo_commit": "50b9d98"
+  },
+  "hinh_hoc": {
+   "align": 0.16397472310128614,
+   "so_cap_duong": 602,
+   "uniform": -1.6858295499690936,
+   "cos_tb": 0.5642181100858377,
+   "hang_hieu_dung": 260.241121394274,
+   "ti_le_top1": 0.04763404459985002,
+   "ti_le_top10": 0.2218161361335193
+  },
+  "tuong_quan_kenh": {
+   "ke_nhau": 0.060513785284483014,
+   "moi_cap": 0.062449365609548634,
+   "trong_khoi_g2": 0.06063895125166718,
+   "ngau_nhien_g2": 0.0627096748356175,
+   "trong_khoi_g6": 0.06088997107258141,
+   "ngau_nhien_g6": 0.062070256303319915,
+   "trong_khoi_g24": 0.06186124785696562,
+   "ngau_nhien_g24": 0.06249680063806157,
+   "trong_khoi_g96": 0.062320406547222595,
+   "ngau_nhien_g96": 0.06251050977693495
+  },
+  "lam_trang_khoi": {
+   "khong_lam_trang": 2.4328037241790454,
+   "g2_khong_hoan_vi": 2.1774479629111854,
+   "g2_co_hoan_vi": 2.1754682247682138,
+   "g6_khong_hoan_vi": 2.0904679879164467,
+   "g6_co_hoan_vi": 2.084803181884663,
+   "g24_khong_hoan_vi": 1.796008920803941,
+   "g24_co_hoan_vi": 1.7922200213672235,
+   "g96_khong_hoan_vi": 1.271668821579001,
+   "g96_co_hoan_vi": 1.2717154188886224,
+   "g384_khong_hoan_vi": 0.6053375202296959,
+   "g384_co_hoan_vi": 0.6056049590314153,
+   "g768_khong_hoan_vi": 0.0016995407333084112,
+   "g768_co_hoan_vi": 0.001699540733323632
+  },
+  "tuong_quan_kenh_cls_raw": {
+   "ke_nhau": 0.11301827163190817,
+   "moi_cap": 0.1101740666480238,
+   "trong_khoi_g2": 0.1175188789719649,
+   "ngau_nhien_g2": 0.10882999827688775,
+   "trong_khoi_g6": 0.11157868501020043,
+   "ngau_nhien_g6": 0.11072007412251712,
+   "trong_khoi_g24": 0.11051572012117546,
+   "ngau_nhien_g24": 0.11036215810677738,
+   "trong_khoi_g96": 0.11010265023066046,
+   "ngau_nhien_g96": 0.10996091081659724
+  },
+  "lam_trang_khoi_cls_raw": {
+   "khong_lam_trang": 4.478766935434795,
+   "g2_khong_hoan_vi": 3.6745398630277877,
+   "g2_co_hoan_vi": 3.7088320725039496,
+   "g6_khong_hoan_vi": 3.083074597099613,
+   "g6_co_hoan_vi": 3.100651976450718,
+   "g24_khong_hoan_vi": 2.169366472354127,
+   "g24_co_hoan_vi": 2.164396347914206,
+   "g96_khong_hoan_vi": 1.3639678012110192,
+   "g96_co_hoan_vi": 1.3632357221327613,
+   "g384_khong_hoan_vi": 0.6248661590914732,
+   "g384_co_hoan_vi": 0.6250313420189088,
+   "g768_khong_hoan_vi": 0.03556720468877806,
+   "g768_co_hoan_vi": 0.03556720468877511
+  }
+ },
+ "bert_whiten": {
+  "senteval": {
+   "sts": {
+    "STS12": 46.71,
+    "STS13": 64.72,
+    "STS14": 57.08,
+    "STS15": 70.89,
+    "STS16": 68.31,
+    "STSBenchmark": 61.17,
+    "SICKRelatedness": 63.38,
+    "avg": 61.75
+   },
+   "transfer": {
+    "MR": 80.6,
+    "CR": 86.7,
+    "SUBJ": 94.59,
+    "MPQA": 88.38,
+    "SST2": 83.96,
+    "TREC": 90.2,
+    "MRPC": 67.77,
+    "avg": 84.6
+   }
+  },
+  "mteb": {
+   "STSBenchmark": 61.17,
+   "Banking77Classification": 71.24,
+   "TwentyNewsgroupsClustering": 17.29,
+   "SciFact": 36.8,
+   "AskUbuntuDupQuestions": 49.5,
+   "SprintDuplicateQuestions": 73.47,
+   "avg": 51.58
+  },
+  "meta": {
+   "variant": "bert_whiten",
+   "model_id": "bert-base-uncased",
+   "pooling": "avg_first_last",
+   "whiten": true,
+   "smoke": false,
+   "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+   "pooler_source": null,
+   "whitening_fit": "20000 câu wiki (cùng tập với emb_wiki)",
+   "checkpoint": {
+    "keys": [
+     "pooler.dense.weight",
+     "pooler.dense.bias"
+    ]
+   },
+   "timing_sec": {
+    "load_fit": 113.4,
+    "senteval": 7584.5,
+    "mteb": 773.5,
+    "dump": 118.9
+   },
+   "env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "mteb": "2.27.14"
+   },
+   "simcse_commit": "102d4506f1c7b516948698c392954756e6269492",
+   "repo_commit": "50b9d98"
+  },
+  "hinh_hoc": {
+   "align": 0.5415142001177801,
+   "so_cap_duong": 602,
+   "uniform": -3.987594826136696,
+   "cos_tb": 0.00028560772598063136,
+   "hang_hieu_dung": 767.9999984921006,
+   "ti_le_top1": 0.0013022606553087547,
+   "ti_le_top10": 0.013022425075090317
+  },
+  "tuong_quan_kenh": {
+   "ke_nhau": 1.7801810065407277e-06,
+   "moi_cap": 1.7970269023100785e-06,
+   "trong_khoi_g2": 1.7538153190395946e-06,
+   "ngau_nhien_g2": 1.800900027766732e-06,
+   "trong_khoi_g6": 1.8277330660544655e-06,
+   "ngau_nhien_g6": 1.799570774714358e-06,
+   "trong_khoi_g24": 1.7823899180333394e-06,
+   "ngau_nhien_g24": 1.7920683234311895e-06,
+   "trong_khoi_g96": 1.807038556400436e-06,
+   "ngau_nhien_g96": 1.7917777525645666e-06
+  },
+  "lam_trang_khoi": {
+   "khong_lam_trang": 6.266434013172931e-05,
+   "g2_khong_hoan_vi": 6.238546143260958e-05,
+   "g2_co_hoan_vi": 6.238450878869305e-05,
+   "g6_khong_hoan_vi": 6.221543633294082e-05,
+   "g6_co_hoan_vi": 6.222434596600116e-05,
+   "g24_khong_hoan_vi": 6.149741283091087e-05,
+   "g24_co_hoan_vi": 6.148023626991516e-05,
+   "g96_khong_hoan_vi": 5.8388703448023766e-05,
+   "g96_co_hoan_vi": 5.8410428047189604e-05,
+   "g384_khong_hoan_vi": 4.4024854656289605e-05,
+   "g384_co_hoan_vi": 4.414741355849051e-05,
+   "g768_khong_hoan_vi": 9.99999368674833e-07,
+   "g768_co_hoan_vi": 9.999993685122917e-07
+  },
+  "tuong_quan_kenh_cls_raw": {
+   "ke_nhau": 0.11301827163190817,
+   "moi_cap": 0.1101740666480238,
+   "trong_khoi_g2": 0.1175188789719649,
+   "ngau_nhien_g2": 0.11149577608856101,
+   "trong_khoi_g6": 0.11157868501020043,
+   "ngau_nhien_g6": 0.11049694650235761,
+   "trong_khoi_g24": 0.11051572012117546,
+   "ngau_nhien_g24": 0.11038022121409372,
+   "trong_khoi_g96": 0.11010265023066046,
+   "ngau_nhien_g96": 0.1103865466336366
+  },
+  "lam_trang_khoi_cls_raw": {
+   "khong_lam_trang": 4.478766935434795,
+   "g2_khong_hoan_vi": 3.6745398630277877,
+   "g2_co_hoan_vi": 3.6982684939991644,
+   "g6_khong_hoan_vi": 3.083074597099613,
+   "g6_co_hoan_vi": 3.0888990995745726,
+   "g24_khong_hoan_vi": 2.169366472354127,
+   "g24_co_hoan_vi": 2.1676406775506654,
+   "g96_khong_hoan_vi": 1.3639678012110192,
+   "g96_co_hoan_vi": 1.3647009954217775,
+   "g384_khong_hoan_vi": 0.6248661590914732,
+   "g384_co_hoan_vi": 0.6246256978047561,
+   "g768_khong_hoan_vi": 0.03556720468877806,
+   "g768_co_hoan_vi": 0.03556720468875497
+  }
+ },
+ "simcse": {
+  "senteval": {
+   "sts": {
+    "STS12": 68.4,
+    "STS13": 82.41,
+    "STS14": 74.38,
+    "STS15": 80.91,
+    "STS16": 78.56,
+    "STSBenchmark": 76.85,
+    "SICKRelatedness": 72.23,
+    "avg": 76.25
+   },
+   "transfer": {
+    "MR": 81.18,
+    "CR": 86.46,
+    "SUBJ": 94.43,
+    "MPQA": 88.87,
+    "SST2": 85.5,
+    "TREC": 89.8,
+    "MRPC": 74.49,
+    "avg": 85.82
+   }
+  },
+  "mteb": {
+   "STSBenchmark": 76.84,
+   "Banking77Classification": 74.43,
+   "TwentyNewsgroupsClustering": 26.39,
+   "SciFact": 28.13,
+   "AskUbuntuDupQuestions": 51.88,
+   "SprintDuplicateQuestions": 79.35,
+   "avg": 56.17
+  },
+  "meta": {
+   "variant": "simcse",
+   "model_id": "princeton-nlp/unsup-simcse-bert-base-uncased",
+   "pooling": "cls_before_pooler",
+   "whiten": false,
+   "smoke": false,
+   "revision": "218baf6bc48c463a53f5b4e1c568299537fab124",
+   "pooler_source": null,
+   "checkpoint": {
+    "keys": [
+     "pooler.dense.weight",
+     "pooler.dense.bias"
+    ],
+    "pooler.dense.weight": {
+     "max_abs_diff": 0.4362819492816925,
+     "fro_diff": 26.7813777923584,
+     "fro_ref": 21.920848846435547
+    },
+    "pooler.dense.bias": {
+     "max_abs_diff": 0.10309639573097229,
+     "fro_diff": 0.9638062119483948,
+     "fro_ref": 0.9612271189689636
+    }
+   },
+   "timing_sec": {
+    "load_fit": 9.3,
+    "senteval": 8744.3,
+    "mteb": 807.7,
+    "dump": 129.1
+   },
+   "env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "mteb": "2.27.14"
+   },
+   "simcse_commit": "102d4506f1c7b516948698c392954756e6269492",
+   "repo_commit": "50b9d98"
+  },
+  "hinh_hoc": {
+   "align": 0.23502454832501476,
+   "so_cap_duong": 602,
+   "uniform": -2.911098342462225,
+   "cos_tb": 0.2623545742647278,
+   "hang_hieu_dung": 249.86398534281992,
+   "ti_le_top1": 0.02221420293431743,
+   "ti_le_top10": 0.1566531881905882
+  },
+  "tuong_quan_kenh": {
+   "ke_nhau": 0.0562229561432414,
+   "moi_cap": 0.05908354787823504,
+   "trong_khoi_g2": 0.05690104939357793,
+   "ngau_nhien_g2": 0.060442010763513944,
+   "trong_khoi_g6": 0.05814082128092078,
+   "ngau_nhien_g6": 0.058898554474354436,
+   "trong_khoi_g24": 0.059319549728179925,
+   "ngau_nhien_g24": 0.058989631985878664,
+   "trong_khoi_g96": 0.05895389576104071,
+   "ngau_nhien_g96": 0.0589556658608687
+  },
+  "lam_trang_khoi": {
+   "khong_lam_trang": 2.0692573698063863,
+   "g2_khong_hoan_vi": 2.038950430345717,
+   "g2_co_hoan_vi": 2.0384978767171313,
+   "g6_khong_hoan_vi": 2.0026062718925655,
+   "g6_co_hoan_vi": 2.004144325417122,
+   "g24_khong_hoan_vi": 1.8543276537318054,
+   "g24_co_hoan_vi": 1.8570845820521573,
+   "g96_khong_hoan_vi": 1.4258834607412985,
+   "g96_co_hoan_vi": 1.4253464299314245,
+   "g384_khong_hoan_vi": 0.6529353217415051,
+   "g384_co_hoan_vi": 0.6528784102035965,
+   "g768_khong_hoan_vi": 0.03546161224155126,
+   "g768_co_hoan_vi": 0.03546161224149403
+  }
+ },
+ "wcse_cbp": {
+  "senteval": {
+   "sts": {
+    "STS12": 70.92,
+    "STS13": 84.43,
+    "STS14": 76.84,
+    "STS15": 83.82,
+    "STS16": 80.17,
+    "STSBenchmark": 80.65,
+    "SICKRelatedness": 72.75,
+    "avg": 78.51
+   },
+   "transfer": {
+    "MR": 80.91,
+    "CR": 86.36,
+    "SUBJ": 94.96,
+    "MPQA": 89.38,
+    "SST2": 85.78,
+    "TREC": 89.2,
+    "MRPC": 74.9,
+    "avg": 85.93
+   }
+  },
+  "mteb": {
+   "STSBenchmark": 80.64,
+   "Banking77Classification": 75.59,
+   "TwentyNewsgroupsClustering": 25.31,
+   "SciFact": 36.24,
+   "AskUbuntuDupQuestions": 51.6,
+   "SprintDuplicateQuestions": 87.48,
+   "avg": 59.48
+  },
+  "meta": {
+   "variant": "wcse_cbp",
+   "model_id": "SupstarZh/whitenedcse-bert-base",
+   "subfolder": "unsup-whitenedcse-bert-base-uncased",
+   "revision": "00fc045d0853c775627a15303c3889b37afbd8d7",
+   "tokenizer_id": "bert-base-uncased",
+   "pooling": "cls_before_pooler",
+   "whiten": false,
+   "smoke": false,
+   "pooler_source": null,
+   "checkpoint": {
+    "keys": [
+     "pooler.dense.weight",
+     "pooler.dense.bias"
+    ],
+    "pooler.dense.weight": {
+     "max_abs_diff": 0.4090370237827301,
+     "fro_diff": 26.77420997619629,
+     "fro_ref": 21.920848846435547
+    },
+    "pooler.dense.bias": {
+     "max_abs_diff": 0.10427779704332352,
+     "fro_diff": 0.9612271189689636,
+     "fro_ref": 0.9612271189689636
+    }
+   },
+   "timing_sec": {
+    "load_fit": 8.3,
+    "senteval": 8404.7,
+    "mteb": 775.9,
+    "dump": 112.7
+   },
+   "env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "mteb": "2.27.14"
+   },
+   "simcse_commit": "102d4506f1c7b516948698c392954756e6269492",
+   "repo_commit": "50b9d98"
+  },
+  "hinh_hoc": {
+   "align": 0.12890034434891834,
+   "so_cap_duong": 602,
+   "uniform": -1.5676625964125193,
+   "cos_tb": 0.602394273387104,
+   "hang_hieu_dung": 188.06230707699592,
+   "ti_le_top1": 0.020688807289483285,
+   "ti_le_top10": 0.1619834408639784
+  },
+  "tuong_quan_kenh": {
+   "ke_nhau": 0.06459212686256653,
+   "moi_cap": 0.06588876838930882,
+   "trong_khoi_g2": 0.06534975666958454,
+   "ngau_nhien_g2": 0.06508468912776263,
+   "trong_khoi_g6": 0.06480663175453953,
+   "ngau_nhien_g6": 0.06519808048300227,
+   "trong_khoi_g24": 0.06551231201804826,
+   "ngau_nhien_g24": 0.06622441798515773,
+   "trong_khoi_g96": 0.0656372476966403,
+   "ngau_nhien_g96": 0.06587037657900455
+  },
+  "lam_trang_khoi": {
+   "khong_lam_trang": 2.3042347243436416,
+   "g2_khong_hoan_vi": 2.275412753099126,
+   "g2_co_hoan_vi": 2.274781814777479,
+   "g6_khong_hoan_vi": 2.245517826180798,
+   "g6_co_hoan_vi": 2.245310727302033,
+   "g24_khong_hoan_vi": 2.1195314951152837,
+   "g24_co_hoan_vi": 2.1171851683200273,
+   "g96_khong_hoan_vi": 1.6625977113387087,
+   "g96_co_hoan_vi": 1.661276505050452,
+   "g384_khong_hoan_vi": 0.7065464482622452,
+   "g384_co_hoan_vi": 0.7063600955697905,
+   "g768_khong_hoan_vi": 0.03567667499606677,
+   "g768_co_hoan_vi": 0.03567667499605184
+  }
+ },
+ "wcse_cls": {
+  "senteval": {
+   "sts": {
+    "STS12": 70.53,
+    "STS13": 83.99,
+    "STS14": 76.7,
+    "STS15": 83.15,
+    "STS16": 80.11,
+    "STSBenchmark": 80.42,
+    "SICKRelatedness": 72.66,
+    "avg": 78.22
+   },
+   "transfer": {
+    "MR": 80.66,
+    "CR": 85.25,
+    "SUBJ": 94.07,
+    "MPQA": 88.68,
+    "SST2": 84.9,
+    "TREC": 87.8,
+    "MRPC": 75.01,
+    "avg": 85.2
+   }
+  },
+  "mteb": {
+   "STSBenchmark": 80.41,
+   "Banking77Classification": 74.4,
+   "TwentyNewsgroupsClustering": 23.43,
+   "SciFact": 34.35,
+   "AskUbuntuDupQuestions": 50.75,
+   "SprintDuplicateQuestions": 86.74,
+   "avg": 58.35
+  },
+  "meta": {
+   "variant": "wcse_cls",
+   "model_id": "SupstarZh/whitenedcse-bert-base",
+   "subfolder": "unsup-whitenedcse-bert-base-uncased",
+   "revision": "00fc045d0853c775627a15303c3889b37afbd8d7",
+   "tokenizer_id": "bert-base-uncased",
+   "pooling": "cls",
+   "whiten": false,
+   "pooler_from_mlp": true,
+   "smoke": false,
+   "pooler_source": "mlp.dense (giống simcse_to_huggingface.py)",
+   "checkpoint": {
+    "keys": [
+     "pooler.dense.weight",
+     "pooler.dense.bias"
+    ],
+    "pooler.dense.weight": {
+     "max_abs_diff": 0.408488929271698,
+     "fro_diff": 26.753063201904297,
+     "fro_ref": 21.920848846435547
+    },
+    "pooler.dense.bias": {
+     "max_abs_diff": 0.10614628344774246,
+     "fro_diff": 0.9624985456466675,
+     "fro_ref": 0.9612271189689636
+    },
+    "raw_keys_ngoai_encoder": [
+     "bert.embeddings.LayerNorm.bias",
+     "bert.embeddings.LayerNorm.weight",
+     "bert.embeddings.position_embeddings.weight",
+     "bert.embeddings.position_ids",
+     "bert.embeddings.token_type_embeddings.weight",
+     "bert.embeddings.word_embeddings.weight",
+     "mlp.dense.bias",
+     "mlp.dense.weight"
+    ]
+   },
+   "timing_sec": {
+    "load_fit": 8.2,
+    "senteval": 8913.4,
+    "mteb": 767.1,
+    "dump": 120.6
+   },
+   "env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "mteb": "2.27.14"
+   },
+   "simcse_commit": "102d4506f1c7b516948698c392954756e6269492",
+   "repo_commit": "50b9d98"
+  },
+  "hinh_hoc": {
+   "align": 0.14053795087648502,
+   "so_cap_duong": 602,
+   "uniform": -1.692154687031597,
+   "cos_tb": 0.5698264979977787,
+   "hang_hieu_dung": 159.06914968876364,
+   "ti_le_top1": 0.02306050467018845,
+   "ti_le_top10": 0.17661480188895412
+  },
+  "tuong_quan_kenh": {
+   "ke_nhau": 0.07171371893714097,
+   "moi_cap": 0.07110877955942882,
+   "trong_khoi_g2": 0.07107388395164543,
+   "ngau_nhien_g2": 0.07175845322300878,
+   "trong_khoi_g6": 0.07407701241077048,
+   "ngau_nhien_g6": 0.07068136086843198,
+   "trong_khoi_g24": 0.07188230398947106,
+   "ngau_nhien_g24": 0.07072825544391548,
+   "trong_khoi_g96": 0.07086100701653517,
+   "ngau_nhien_g96": 0.07106246138162209
+  },
+  "lam_trang_khoi": {
+   "khong_lam_trang": 2.4792346077501937,
+   "g2_khong_hoan_vi": 2.453474736851791,
+   "g2_co_hoan_vi": 2.452871394205841,
+   "g6_khong_hoan_vi": 2.415327299073453,
+   "g6_co_hoan_vi": 2.4183449699110113,
+   "g24_khong_hoan_vi": 2.270240738218421,
+   "g24_co_hoan_vi": 2.271101932835014,
+   "g96_khong_hoan_vi": 1.770803366332782,
+   "g96_co_hoan_vi": 1.7731587843233836,
+   "g384_khong_hoan_vi": 0.8103658371802541,
+   "g384_co_hoan_vi": 0.8116181398770893,
+   "g768_khong_hoan_vi": 0.022865002333361757,
+   "g768_co_hoan_vi": 0.02286500233336236
+  },
+  "tuong_quan_kenh_cls_raw": {
+   "ke_nhau": 0.06459212686256653,
+   "moi_cap": 0.06588876838930882,
+   "trong_khoi_g2": 0.06534975666958454,
+   "ngau_nhien_g2": 0.06528291800766733,
+   "trong_khoi_g6": 0.06480663175453953,
+   "ngau_nhien_g6": 0.06633009941618852,
+   "trong_khoi_g24": 0.06551231201804826,
+   "ngau_nhien_g24": 0.06572450118670041,
+   "trong_khoi_g96": 0.0656372476966403,
+   "ngau_nhien_g96": 0.06586036356842952
+  },
+  "lam_trang_khoi_cls_raw": {
+   "khong_lam_trang": 2.3042347243436416,
+   "g2_khong_hoan_vi": 2.275412753099126,
+   "g2_co_hoan_vi": 2.2752543985220988,
+   "g6_khong_hoan_vi": 2.245517826180798,
+   "g6_co_hoan_vi": 2.2459827162094914,
+   "g24_khong_hoan_vi": 2.1195314951152837,
+   "g24_co_hoan_vi": 2.113906485910203,
+   "g96_khong_hoan_vi": 1.6625977113387087,
+   "g96_co_hoan_vi": 1.6610977342363342,
+   "g384_khong_hoan_vi": 0.7065464482622452,
+   "g384_co_hoan_vi": 0.7062815358522888,
+   "g768_khong_hoan_vi": 0.03567667499606677,
+   "g768_co_hoan_vi": 0.03567667499604228
+  }
+ }
+}
