@@ -21,12 +21,17 @@ Mục tiêu:
 │   ├── ke_hoach.md             # kế hoạch: bản đồ thành phần toán, lỗi paper, đối chiếu code, thí nghiệm
 │   └── paper/                  # bài báo gốc
 ├── experiments/                # mỗi giai đoạn thí nghiệm một thư mục, có KET_QUA.md riêng
-│   └── A_mo_phong_so/          # giai đoạn A: thí nghiệm số trên dữ liệu Gauss tổng hợp (CPU)
-│       ├── run.py
-│       ├── KET_QUA.md
-│       ├── ket_qua.json
-│       └── figures/
-├── src/                        # (giai đoạn C) bản cài lại WhitenedCSE
+│   ├── A_mo_phong_so/          # giai đoạn A: thí nghiệm số trên dữ liệu Gauss tổng hợp (CPU)
+│   │   ├── run.py
+│   │   ├── KET_QUA.md
+│   │   ├── ket_qua.json
+│   │   └── figures/
+│   ├── B_mo_hinh_co_san/       # giai đoạn B: chấm mô hình có sẵn (job Kaggle) + phân tích hình học (analyze.py)
+│   ├── results.csv             # bảng kết quả các run GPU
+│   └── runs/                   # run card từng run
+├── src/wcse_eval/              # code đánh giá: encoder, SentEval, MTEB, xuất embedding
+├── jobs/, kaggle_job.sh        # job GPU chạy trên notebook Kaggle nnnho2605/whitenedcse-cs115
+├── tests/                      # test CPU (BERT ngẫu nhiên siêu nhỏ + dữ liệu giả)
 └── report/                     # báo cáo cuối kỳ và slide
 ```
 
@@ -35,7 +40,7 @@ Mục tiêu:
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
 | A | Thí nghiệm số: PCA/ZCA, làm trắng theo nhóm, hoán vị, các dạng loss, gradient qua phân rã trị riêng | Xong — [kết quả](experiments/A_mo_phong_so/KET_QUA.md) |
-| B | Chấm 4 mô hình có sẵn (STS, chuyển giao, MTEB nhỏ) và phân tích hình học | Sắp làm |
+| B | Chấm 6 biến thể mô hình có sẵn (STS, chuyển giao, MTEB nhỏ) và phân tích hình học | Đang chạy |
 | C | Tự cài lại, huấn luyện 3 seed, ablation | Chưa làm |
 | D | Sáng tạo: làm trắng Newton–Schulz, phép quay trực giao ngẫu nhiên | Chưa làm |
 

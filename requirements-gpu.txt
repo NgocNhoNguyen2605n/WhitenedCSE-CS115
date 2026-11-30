@@ -1,0 +1,2 @@
+# Gói cài thêm trên Kaggle cho giai đoạn B (torch/transformers dùng bản có sẵn của Kaggle)
+mteb==2.27.14

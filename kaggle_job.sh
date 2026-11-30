@@ -4,6 +4,7 @@
 #
 # Jobs:
 #   smoke   GPU, python, token có hay không. ~1 phút.
+#   b_eval  giai đoạn B (jobs/run_b_eval.sh): VARIANTS=a,b,... SMOKE=1 RELEASE=... Đầu ra /kaggle/working/b_eval/*.tar.gz + release.
 set -euo pipefail
 cd "$(dirname "$0")"
 JOB=${JOB:-smoke}
@@ -15,5 +16,7 @@ case "$JOB" in
     python --version
     python -c "import torch, transformers; n = torch.cuda.device_count(); print('SMOKE | torch', torch.__version__, '| transformers', transformers.__version__, '| cuda', n, [torch.cuda.get_device_name(i) for i in range(n)])"
     echo "SMOKE | done";;
+  b_eval)
+    bash jobs/run_b_eval.sh;;
   *) echo "unknown JOB=$JOB"; exit 2;;
 esac

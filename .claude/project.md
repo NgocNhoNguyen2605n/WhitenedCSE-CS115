@@ -20,7 +20,7 @@ Giai đoạn: A mô phỏng số (CPU) → B chấm mô hình có sẵn → C t�
 - run_cards: experiments/runs/<run_id>/README.md ; kết quả từng giai đoạn ở experiments/<giai đoạn>/KET_QUA.md
 
 ## Compute
-- kaggle_notebook: TODO (tạo bằng kaggle.py new-notebook) ; entry kaggle_job.sh ; switches JOB= (smoke | b_eval), VARIANTS=, SMOKE=
+- kaggle_notebook: nnnho2605/whitenedcse-cs115 (T4 x2, share group, secrets hub-secrets) ; launch: `python3 scripts/kaggle.py launch <acc> --ref nnnho2605/whitenedcse-cs115 --set JOB=b_eval ...` ; entry kaggle_job.sh ; switches JOB= (smoke | b_eval), VARIANTS=, SMOKE=
 - colab_jobs: none
 - split_axes: theo biến thể mô hình (mỗi phiên 2 GPU chạy song song 2 hàng đợi biến thể)
 - preflight: model id + revision HF (ghi vào meta.json), chế độ pooling, commit SimCSE/SentEval đã ghim, seed 1111 cho SentEval, tên release
