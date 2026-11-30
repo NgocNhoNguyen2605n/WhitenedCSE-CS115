@@ -197,6 +197,34 @@ def test_mteb_wrapper(model_dir):
         print(f"  7. MTEB wrapper encode: OK (bỏ qua tác vụ giả: {e})")
 
 
+def test_senteval_pytorch_path(model_dir, se_dir, task_path):
+    """Chạy đúng cấu hình test của job (usepytorch=True, adam, kfold 10) — nhánh trên GPU.
+    Trên Mac không có CUDA nên tạm biến .cuda() thành không làm gì; mục tiêu là bắt lỗi API (vd inspect.getargspec)."""
+    import torch
+    from wcse_eval import run_senteval
+    from wcse_eval.encoder import Encoder
+    saved = (torch.nn.Module.cuda, torch.Tensor.cuda, torch.Tensor.to)
+    torch.nn.Module.cuda = lambda self, *a, **k: self
+    torch.Tensor.cuda = lambda self, *a, **k: self
+    orig_to = torch.Tensor.to
+
+    def to_cpu(self, *a, **k):
+        a = tuple(torch.device("cpu") if (isinstance(x, torch.device) and x.type == "cuda") or x == "cuda" else x
+                  for x in a)
+        if "device" in k:
+            k["device"] = "cpu"
+        return orig_to(self, *a, **k)
+    torch.Tensor.to = to_cpu
+    try:
+        os.environ["WCSE_MODEL_OVERRIDE"] = str(model_dir)
+        enc = Encoder("x", "cls_before_pooler", device="cpu")
+        r = run_senteval.run(enc, se_dir, str(task_path), ["STSBenchmark"], ["MR"], fast=False)
+        assert 0 <= r["transfer"]["MR"] <= 100 and np.isfinite(r["sts"]["STSBenchmark"]), r
+    finally:
+        torch.nn.Module.cuda, torch.Tensor.cuda, torch.Tensor.to = saved
+    print(f"  9. SentEval nhánh PyTorch (usepytorch=True, kfold=10, adam): OK {r}")
+
+
 def main():
     model_dir = make_tiny_model.make(TMP / "tiny")
     os.environ["WCSE_MODEL_OVERRIDE"] = str(model_dir)
@@ -206,6 +234,7 @@ def main():
     test_pooling_and_whitening(model_dir)
     test_pooler_from_mlp(model_dir)
     test_queues()
+    test_senteval_pytorch_path(model_dir, se_dir, base)
     out_root = test_run_variant(model_dir, se_dir, base, wiki)
     test_analyze(out_root)
     test_mteb_wrapper(model_dir)
