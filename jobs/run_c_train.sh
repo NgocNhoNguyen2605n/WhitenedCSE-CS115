@@ -19,7 +19,8 @@ if [[ "$SMOKE" == 1 ]]; then
   smoke_args=(--max-steps 60 --eval-steps 30)
 fi
 [[ "$NGPU" =~ ^[1-9][0-9]*$ ]] || { echo "C | invalid NGPU"; exit 2; }
-IFS=';' read -r -a runs <<< "${RUNS:?RUNS is required}"
+RUNS=${RUNS:?RUNS is required}; RUNS=${RUNS//@/;}   # Hub không cho ký tự ; trong env nên khi launch dùng @ thay ;
+IFS=';' read -r -a runs <<< "$RUNS"
 read -r -a extra_args <<< "${EXTRA_ARGS:-}"
 names=()
 archives=()
