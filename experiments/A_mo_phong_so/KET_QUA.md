@@ -162,3 +162,11 @@ Kết luận:
 - Nhiễu dropout được thay bằng nhiễu Gauss đẳng hướng σ = 0.3. Đây chỉ là mô phỏng thô.
 - Top-1 = 1.0 ở mọi cấu hình vì các mẫu âm tổng hợp gần như trực giao nhau. Trên dữ liệu thật, nhiễu mạnh (g lớn) có thể làm mất khả năng nhận ra bản dương.
 - Chưa mô phỏng quá trình huấn luyện. A0 chỉ đo tác động *tức thời* của phép biến đổi; còn trong code, lúc kiểm tra SGW bị bỏ đi, nên tác dụng thật của nó phải đi qua gradient trong lúc huấn luyện.
+
+---
+
+## A7–A9. Bổ sung cho slide (10/12) — `python experiments/A_mo_phong_so/bo_sung.py`, 4 giây CPU, số liệu ở `ket_qua_bo_sung.json`
+
+- **A7 (cận dưới InfoNCE):** cấu hình riêng một anchor đạt đúng cận log(1+(N−1)e^{−2/τ}); tối ưu cả batch (d = 16) thì cao hơn cận khi τ lớn (N = 64, τ = 1: 3,19 so với 2,25). Với τ = 0,05 loss ≈ 0 và log N − L chạm trần log N.
+- **A8 (bổ đề đồng biến):** hoán vị trong nhóm, đổi thứ tự nhóm, hoặc cả hai: lệch ≤ 1,6·10⁻¹⁴; đổi cách chia nhóm: lệch tương đối 0,17–0,46; (QᵀΣQ)^{-1/2} = QᵀΣ^{-1/2}Q lệch ≤ 6·10⁻¹⁵, còn PCA lệch 1,2–1,7.
+- **A9 (CI 95% bootstrap cặp, B = 2000, STS-B test 1 379 cặp):** WhitenedCSE công bố − SimCSE = +3,79 [2,54; 5,10]; `wcse_cbp` − `wcse_cls` = +0,23 [−0,06; 0,52] (chứa 0); SimCSE − BERT làm trắng = +15,69 [13,02; 18,47]. Điểm tái lập khớp giai đoạn B (76,85 và 80,65).
