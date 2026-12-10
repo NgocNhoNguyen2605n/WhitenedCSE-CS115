@@ -18,5 +18,7 @@ case "$JOB" in
     echo "SMOKE | done";;
   b_eval)
     bash jobs/run_b_eval.sh;;
+  c_train)
+    bash jobs/run_c_train.sh;;
   *) echo "unknown JOB=$JOB"; exit 2;;
 esac
