@@ -30,7 +30,7 @@ def main():
     ax.plot(layers, tok_cos, marker="o", ms=5.4, lw=2.2, color=c_bert)
     ax.fill_between(layers, 0.12, tok_cos, color=c_bert, alpha=0.08)
     ax.set_title("Cosine trung bình giữa 2 token ngẫu nhiên (BERT-base)", fontsize=10.6, fontweight="bold", pad=9)
-    ax.set_xlabel("Tầng Transformer (0 = nhúng đầu vào → 12 = tầng cuối)")
+    ax.set_xlabel("Tầng Transformer")
     ax.set_ylabel("Cosine trung bình")
     ax.set_xticks(range(0, 13, 2))
     ax.set_ylim(0.12, 0.42)
