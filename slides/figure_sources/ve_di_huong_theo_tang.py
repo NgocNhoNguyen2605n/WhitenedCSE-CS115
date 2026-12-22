@@ -29,7 +29,7 @@ def main():
     c_bert = "#C0392B"
     ax.plot(layers, tok_cos, marker="o", ms=5.4, lw=2.2, color=c_bert)
     ax.fill_between(layers, 0.12, tok_cos, color=c_bert, alpha=0.08)
-    ax.set_title("Cosine trung bình giữa 2 token ngẫu nhiên", fontsize=10.6, fontweight="bold", pad=9)
+    ax.set_title("Cosine TB giữa 2 token ngẫu nhiên (3 000 câu STS-B dev)", fontsize=10.2, fontweight="bold", pad=9)
     ax.set_xlabel("Tầng Transformer")
     ax.set_ylabel("Cosine trung bình")
     ax.set_xticks(range(0, 13, 2))
