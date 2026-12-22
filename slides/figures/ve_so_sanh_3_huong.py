@@ -1,7 +1,7 @@
-"""Vẽ 3 hình so sánh phân bố vector câu từ dữ liệu chạy thật (release `b-eval`):
-    1) BERT gốc (bert_cls)
-    2) Học tương phản (simcse)
-    3) Làm trắng (bert_whiten)
+"""Vẽ 3 ô 2D tối giản so sánh phân bố vector câu từ dữ liệu chạy thật (release `b-eval`):
+    (a) BERT gốc (bert_cls)
+    (b) Học tương phản (simcse)
+    (c) Làm trắng (bert_whiten)
 
 Sản phẩm:
     slides/figures/so_sanh_3_huong.png
@@ -24,9 +24,9 @@ RELEASE_BASE = (
 )
 DEFAULT_ROOT = Path(__file__).resolve().parents[2] / "outputs" / "b_eval"
 VARIANTS = [
-    ("bert_cls", "BERT gốc"),
-    ("simcse", "Học tương phản (SimCSE)"),
-    ("bert_whiten", "Làm trắng (BERT-whitening)"),
+    ("bert_cls", "(a) BERT gốc"),
+    ("simcse", "(b) Học tương phản (SimCSE)"),
+    ("bert_whiten", "(c) Làm trắng (BERT-whitening)"),
 ]
 
 
@@ -49,44 +49,16 @@ def ensure_variant(root: Path, variant: str, download: bool) -> Path:
     return emb_path
 
 
-def l2_norm(x: np.ndarray) -> np.ndarray:
-    return x / np.clip(np.linalg.norm(x, axis=1, keepdims=True), 1e-12, None)
-
-
-def project_s2(emb: np.ndarray, idx: np.ndarray):
-    """Chiếu SVD 3D (chưa trừ trung bình) xuống mặt cầu đơn vị S^2."""
-    wn = l2_norm(emb)
-    _, evecs = np.linalg.eigh(wn.T @ wn)
-    basis = evecs[:, -3:][:, ::-1]  # 3 vector kỳ dị phải lớn nhất
-    # Định hướng trục 1 dương theo hướng trung bình để góc nhìn thống nhất giữa 3 hình
-    if float(np.mean(np.einsum("ij,j->i", wn, basis[:, 0]))) < 0:
-        basis[:, 0] = -basis[:, 0]
-    p3 = wn[idx] @ basis
-    p3 = l2_norm(p3)
-    return p3, wn
-
-
-def mean_random_cosine(wn: np.ndarray, rng: np.random.Generator, n_pairs: int = 50000) -> float:
-    i = rng.integers(0, len(wn), size=n_pairs)
-    j = rng.integers(0, len(wn), size=n_pairs)
-    m = i != j
-    return float(np.mean(np.sum(wn[i[m]] * wn[j[m]], axis=1)))
-
-
-def draw_clean_sphere(ax):
-    """Vẽ khung mặt cầu đơn vị tối giản, không hộp trục."""
-    u = np.linspace(0, 2 * np.pi, 36)
-    v = np.linspace(0, np.pi, 18)
-    xs = np.outer(np.cos(u), np.sin(v))
-    ys = np.outer(np.sin(u), np.sin(v))
-    zs = np.outer(np.ones_like(u), np.cos(v))
-    ax.plot_wireframe(xs, ys, zs, color="0.78", lw=0.45, alpha=0.45, rstride=2, cstride=3)
-    ax.set_xlim(-1.02, 1.02)
-    ax.set_ylim(-1.02, 1.02)
-    ax.set_zlim(-1.02, 1.02)
-    ax.set_box_aspect((1, 1, 1))
-    ax.set_axis_off()
-    ax.view_init(elev=16, azim=35)
+def pca_2d(emb: np.ndarray, idx: np.ndarray):
+    """Chiếu PCA 2D từ hiệp phương sai trên toàn bộ 20 000 câu."""
+    xc = emb - emb.mean(axis=0)
+    cov = (xc.T @ xc) / len(emb)
+    eigvals, evecs = np.linalg.eigh(cov)
+    v1, v2 = evecs[:, -1], evecs[:, -2]
+    x = np.einsum("ij,j->i", xc[idx], v1)
+    y = np.einsum("ij,j->i", xc[idx], v2)
+    ratio = float(np.sqrt(max(eigvals[-1], 1e-12) / max(eigvals[-2], 1e-12)))
+    return x, y, ratio
 
 
 def main():
@@ -97,36 +69,33 @@ def main():
     args = ap.parse_args()
 
     rng = np.random.default_rng(42)
-    idx_plot = rng.choice(20000, size=600, replace=False)
+    idx_plot = rng.choice(20000, size=500, replace=False)
 
-    fig = plt.figure(figsize=(10.2, 3.15), dpi=220)
+    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.5), dpi=220)
     fig.patch.set_facecolor("white")
 
-    stats = []
-    for k, (variant, label) in enumerate(VARIANTS, start=1):
-        emb_path = ensure_variant(args.root, variant, args.download)
-        emb = np.load(emb_path).astype(np.float64)
-        p3, wn = project_s2(emb, idx_plot)
-        cos_tb = mean_random_cosine(wn, rng)
-        stats.append((variant, label, cos_tb))
+    for ax, (variant, label) in zip(axes, VARIANTS):
+        emb = np.load(ensure_variant(args.root, variant, args.download)).astype(np.float64)
+        x, y, ratio = pca_2d(emb, idx_plot)
 
-        ax = fig.add_subplot(1, 3, k, projection="3d")
-        draw_clean_sphere(ax)
-        ax.scatter(p3[:, 0], p3[:, 1], p3[:, 2],
-                   s=9, alpha=0.55, color="tab:blue", linewidths=0, depthshade=True)
+        lim = float(np.percentile(np.abs(np.concatenate([x, y])), 99.5)) * 1.12
+        ax.scatter(x, y, s=8, alpha=0.75, color="tab:blue", linewidths=0)
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(-lim, lim)
+        ax.set_aspect("equal", adjustable="box")
+        ax.tick_params(labelsize=8, colors="0.3")
+        ax.set_xlabel(label, fontsize=10.5, fontweight="bold", labelpad=8)
+        for spine in ax.spines.values():
+            spine.set_color("0.35")
+            spine.set_linewidth(0.8)
 
-        cos_str = f"{cos_tb:.2f}".replace(".", ",")
-        ax.set_title(f"{label}\n(cosine TB = {cos_str})", fontsize=10.8, y=0.96)
+        print(f"  {variant:12s} | {label:32s} | σ1/σ2 = {ratio:.2f}")
 
-    fig.subplots_adjust(left=0.0, right=1.0, top=0.92, bottom=-0.04, wspace=-0.08)
+    fig.tight_layout(w_pad=1.6)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.out, dpi=220, facecolor="white")
+    fig.savefig(args.out, dpi=220, facecolor="white", bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
-
     print(f"Đã lưu: {args.out}")
-    print("\n--- Số liệu kiểm chứng (20 000 câu Wikipedia, release b-eval) ---")
-    for variant, label, cos_tb in stats:
-        print(f"  {variant:12s} | {label:28s} | cosine TB = {cos_tb:.3f}")
 
 
 if __name__ == "__main__":
