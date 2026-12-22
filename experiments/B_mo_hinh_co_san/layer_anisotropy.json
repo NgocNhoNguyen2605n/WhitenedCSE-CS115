@@ -1,0 +1,331 @@
+{
+  "device": "mps",
+  "n_sentences": 3000,
+  "n_pairs": 50000,
+  "models": {
+    "bert_base": {
+      "cls": [
+        {
+          "cosine_mean": 1.0,
+          "lambda1_ratio": 0.0,
+          "effective_rank": 0.0,
+          "layer": 0
+        },
+        {
+          "cosine_mean": 0.9828,
+          "lambda1_ratio": 0.4833,
+          "effective_rank": 7.1,
+          "layer": 1
+        },
+        {
+          "cosine_mean": 0.9703,
+          "lambda1_ratio": 0.5694,
+          "effective_rank": 7.5,
+          "layer": 2
+        },
+        {
+          "cosine_mean": 0.9646,
+          "lambda1_ratio": 0.618,
+          "effective_rank": 5.6,
+          "layer": 3
+        },
+        {
+          "cosine_mean": 0.9544,
+          "lambda1_ratio": 0.483,
+          "effective_rank": 13.6,
+          "layer": 4
+        },
+        {
+          "cosine_mean": 0.9445,
+          "lambda1_ratio": 0.3577,
+          "effective_rank": 20.3,
+          "layer": 5
+        },
+        {
+          "cosine_mean": 0.922,
+          "lambda1_ratio": 0.3379,
+          "effective_rank": 21.4,
+          "layer": 6
+        },
+        {
+          "cosine_mean": 0.836,
+          "lambda1_ratio": 0.3293,
+          "effective_rank": 26.0,
+          "layer": 7
+        },
+        {
+          "cosine_mean": 0.8232,
+          "lambda1_ratio": 0.3582,
+          "effective_rank": 22.6,
+          "layer": 8
+        },
+        {
+          "cosine_mean": 0.7361,
+          "lambda1_ratio": 0.3487,
+          "effective_rank": 23.8,
+          "layer": 9
+        },
+        {
+          "cosine_mean": 0.7101,
+          "lambda1_ratio": 0.3227,
+          "effective_rank": 28.3,
+          "layer": 10
+        },
+        {
+          "cosine_mean": 0.6841,
+          "lambda1_ratio": 0.3165,
+          "effective_rank": 33.2,
+          "layer": 11
+        },
+        {
+          "cosine_mean": 0.7523,
+          "lambda1_ratio": 0.2641,
+          "effective_rank": 47.2,
+          "layer": 12
+        }
+      ],
+      "token": [
+        {
+          "cosine_mean": 0.1681,
+          "lambda1_ratio": 0.1499,
+          "effective_rank": 110.6,
+          "layer": 0
+        },
+        {
+          "cosine_mean": 0.2096,
+          "lambda1_ratio": 0.1333,
+          "effective_rank": 124.9,
+          "layer": 1
+        },
+        {
+          "cosine_mean": 0.2454,
+          "lambda1_ratio": 0.1492,
+          "effective_rank": 115.6,
+          "layer": 2
+        },
+        {
+          "cosine_mean": 0.2411,
+          "lambda1_ratio": 0.1391,
+          "effective_rank": 109.0,
+          "layer": 3
+        },
+        {
+          "cosine_mean": 0.2624,
+          "lambda1_ratio": 0.1351,
+          "effective_rank": 107.6,
+          "layer": 4
+        },
+        {
+          "cosine_mean": 0.2851,
+          "lambda1_ratio": 0.1335,
+          "effective_rank": 105.5,
+          "layer": 5
+        },
+        {
+          "cosine_mean": 0.2889,
+          "lambda1_ratio": 0.1225,
+          "effective_rank": 112.5,
+          "layer": 6
+        },
+        {
+          "cosine_mean": 0.2823,
+          "lambda1_ratio": 0.1248,
+          "effective_rank": 115.7,
+          "layer": 7
+        },
+        {
+          "cosine_mean": 0.2904,
+          "lambda1_ratio": 0.1356,
+          "effective_rank": 116.5,
+          "layer": 8
+        },
+        {
+          "cosine_mean": 0.2855,
+          "lambda1_ratio": 0.1468,
+          "effective_rank": 111.0,
+          "layer": 9
+        },
+        {
+          "cosine_mean": 0.3114,
+          "lambda1_ratio": 0.1476,
+          "effective_rank": 114.9,
+          "layer": 10
+        },
+        {
+          "cosine_mean": 0.3567,
+          "lambda1_ratio": 0.1421,
+          "effective_rank": 111.4,
+          "layer": 11
+        },
+        {
+          "cosine_mean": 0.2797,
+          "lambda1_ratio": 0.1472,
+          "effective_rank": 96.8,
+          "layer": 12
+        }
+      ]
+    },
+    "simcse": {
+      "cls": [
+        {
+          "cosine_mean": 1.0,
+          "lambda1_ratio": 0.0,
+          "effective_rank": 0.0,
+          "layer": 0
+        },
+        {
+          "cosine_mean": 0.9867,
+          "lambda1_ratio": 0.5038,
+          "effective_rank": 12.3,
+          "layer": 1
+        },
+        {
+          "cosine_mean": 0.9815,
+          "lambda1_ratio": 0.5714,
+          "effective_rank": 11.8,
+          "layer": 2
+        },
+        {
+          "cosine_mean": 0.9822,
+          "lambda1_ratio": 0.6077,
+          "effective_rank": 10.2,
+          "layer": 3
+        },
+        {
+          "cosine_mean": 0.9763,
+          "lambda1_ratio": 0.466,
+          "effective_rank": 21.5,
+          "layer": 4
+        },
+        {
+          "cosine_mean": 0.9669,
+          "lambda1_ratio": 0.4191,
+          "effective_rank": 22.2,
+          "layer": 5
+        },
+        {
+          "cosine_mean": 0.952,
+          "lambda1_ratio": 0.5532,
+          "effective_rank": 12.7,
+          "layer": 6
+        },
+        {
+          "cosine_mean": 0.92,
+          "lambda1_ratio": 0.4403,
+          "effective_rank": 21.7,
+          "layer": 7
+        },
+        {
+          "cosine_mean": 0.9147,
+          "lambda1_ratio": 0.4546,
+          "effective_rank": 21.3,
+          "layer": 8
+        },
+        {
+          "cosine_mean": 0.8291,
+          "lambda1_ratio": 0.3217,
+          "effective_rank": 35.4,
+          "layer": 9
+        },
+        {
+          "cosine_mean": 0.7224,
+          "lambda1_ratio": 0.2266,
+          "effective_rank": 58.2,
+          "layer": 10
+        },
+        {
+          "cosine_mean": 0.5794,
+          "lambda1_ratio": 0.1286,
+          "effective_rank": 78.4,
+          "layer": 11
+        },
+        {
+          "cosine_mean": 0.3253,
+          "lambda1_ratio": 0.0949,
+          "effective_rank": 83.6,
+          "layer": 12
+        }
+      ],
+      "token": [
+        {
+          "cosine_mean": 0.166,
+          "lambda1_ratio": 0.1489,
+          "effective_rank": 111.0,
+          "layer": 0
+        },
+        {
+          "cosine_mean": 0.2278,
+          "lambda1_ratio": 0.1223,
+          "effective_rank": 127.5,
+          "layer": 1
+        },
+        {
+          "cosine_mean": 0.2681,
+          "lambda1_ratio": 0.1357,
+          "effective_rank": 122.0,
+          "layer": 2
+        },
+        {
+          "cosine_mean": 0.2837,
+          "lambda1_ratio": 0.1298,
+          "effective_rank": 120.6,
+          "layer": 3
+        },
+        {
+          "cosine_mean": 0.3325,
+          "lambda1_ratio": 0.1225,
+          "effective_rank": 119.9,
+          "layer": 4
+        },
+        {
+          "cosine_mean": 0.3461,
+          "lambda1_ratio": 0.1251,
+          "effective_rank": 115.6,
+          "layer": 5
+        },
+        {
+          "cosine_mean": 0.3324,
+          "lambda1_ratio": 0.1267,
+          "effective_rank": 114.2,
+          "layer": 6
+        },
+        {
+          "cosine_mean": 0.2984,
+          "lambda1_ratio": 0.1292,
+          "effective_rank": 108.0,
+          "layer": 7
+        },
+        {
+          "cosine_mean": 0.2856,
+          "lambda1_ratio": 0.1489,
+          "effective_rank": 96.6,
+          "layer": 8
+        },
+        {
+          "cosine_mean": 0.2625,
+          "lambda1_ratio": 0.1663,
+          "effective_rank": 86.7,
+          "layer": 9
+        },
+        {
+          "cosine_mean": 0.2764,
+          "lambda1_ratio": 0.1361,
+          "effective_rank": 103.7,
+          "layer": 10
+        },
+        {
+          "cosine_mean": 0.2719,
+          "lambda1_ratio": 0.0893,
+          "effective_rank": 117.0,
+          "layer": 11
+        },
+        {
+          "cosine_mean": 0.2137,
+          "lambda1_ratio": 0.0789,
+          "effective_rank": 115.1,
+          "layer": 12
+        }
+      ]
+    }
+  }
+}
