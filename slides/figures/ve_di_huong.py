@@ -84,18 +84,27 @@ def main():
     eff_rank = float(np.exp(-np.sum(nz * np.log(nz))))
     top1_ratio = float(p[0])
 
-    # Hình 1: Vòng tròn SVD 2D trên toàn bộ 20 000 câu
-    fig, ax = plt.subplots(figsize=(4.2, 4.0), dpi=220)
+    # Hình 1: Hai vòng tròn xếp dọc (trên: toàn bộ 20 000 câu, dưới: mẫu 1 000 câu cho dễ nhìn)
+    rng = np.random.default_rng(42)
+    idx_1k = rng.choice(len(wn), size=1000, replace=False)
+
+    fig, (ax_top, ax_bot) = plt.subplots(2, 1, figsize=(4.0, 6.8), dpi=220)
     t = np.linspace(0, 2 * np.pi, 300)
-    ax.plot(np.cos(t), np.sin(t), color="0.7", lw=1.2)
-    ax.scatter(x_all, y_all, s=2.5, alpha=0.06, color="tab:blue", linewidths=0, rasterized=True)
-    ax.scatter([0], [0], s=20, color="k")
-    ax.set_aspect("equal")
-    ax.set_xlim(-1.10, 1.10)
-    ax.set_ylim(-1.10, 1.10)
-    ax.axis("off")
-    ax.set_title("Biểu diễn toạ độ vector trên 20 000 câu Wikipedia", fontsize=9.8, pad=6)
-    fig.tight_layout()
+
+    for ax, xs, ys, s, alpha, title in [
+        (ax_top, x_all, y_all, 3.0, 0.09, "Toàn bộ 20 000 câu Wikipedia"),
+        (ax_bot, x_all[idx_1k], y_all[idx_1k], 10.0, 0.38, "Mẫu 1 000 câu Wikipedia"),
+    ]:
+        ax.plot(np.cos(t), np.sin(t), color="0.7", lw=1.2)
+        ax.scatter(xs, ys, s=s, alpha=alpha, color="tab:blue", linewidths=0, rasterized=True)
+        ax.scatter([0], [0], s=20, color="k")
+        ax.set_aspect("equal")
+        ax.set_xlim(-1.08, 1.08)
+        ax.set_ylim(-1.08, 1.08)
+        ax.axis("off")
+        ax.set_title(title, fontsize=11, pad=4)
+
+    fig.subplots_adjust(left=0.04, right=0.96, top=0.94, bottom=0.02, hspace=0.14)
     out_svd = args.out_dir / "di_huong_svd.png"
     fig.savefig(out_svd, dpi=220)
     plt.close(fig)
