@@ -6,6 +6,9 @@ def inverse_root(matrix, method, iterations=5):
     if method == "eigh":
         values, vectors = torch.linalg.eigh(matrix)
         return (vectors * values.rsqrt().unsqueeze(-2)) @ vectors.mT
+    if method == "pca":
+        values, vectors = torch.linalg.eigh(matrix)
+        return vectors * values.rsqrt().unsqueeze(-2)
     identity = torch.eye(matrix.shape[-1], device=matrix.device, dtype=matrix.dtype)
     scale = torch.linalg.matrix_norm(matrix, keepdim=True)
     y, z = matrix / scale, identity

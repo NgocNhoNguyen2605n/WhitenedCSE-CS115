@@ -22,7 +22,7 @@ def parse_args(argv=None):
     p.add_argument("--m", type=int, default=3)
     p.add_argument("--perm", choices=("per_view", "shared", "none"), default="per_view")
     p.add_argument("--rotation", choices=("perm", "orth"), default="perm")
-    p.add_argument("--whiten", choices=("eigh", "ns"), default="eigh")
+    p.add_argument("--whiten", choices=("eigh", "pca", "ns"), default="eigh")
     p.add_argument("--ns-iters", type=int, default=5)
     p.add_argument("--num-groups", type=int, default=128)
     p.add_argument("--eps", type=float, default=1e-5)
