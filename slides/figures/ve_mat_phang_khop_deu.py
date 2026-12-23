@@ -55,8 +55,8 @@ def main():
 
     ax.set_xlim(-4.25, -0.75)
     ax.set_ylim(0.0, 0.62)
-    ax.set_xlabel(r"$\ell_{\mathrm{uniform}}$ (càng âm càng đồng đều)", fontsize=10)
-    ax.set_ylabel(r"$\ell_{\mathrm{align}}$ (càng nhỏ càng căn chỉnh)", fontsize=10)
+    ax.set_xlabel(r"$\ell_{\mathrm{uniform}}$ (Uniformity, càng âm càng tốt)", fontsize=10)
+    ax.set_ylabel(r"$\ell_{\mathrm{align}}$ (Alignment, càng nhỏ càng tốt)", fontsize=10)
     ax.grid(True, ls="--", color="0.88", lw=0.7)
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
