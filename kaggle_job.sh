@@ -20,5 +20,10 @@ case "$JOB" in
     bash jobs/run_b_eval.sh;;
   c_train)
     bash jobs/run_c_train.sh;;
+  c_table36)
+    export NGPU=${NGPU:-2}
+    export SMOKE=${SMOKE:-0}
+    export RUNS="wcse_s1=--method wcse --bert-passes 1 --perm per_view --num-groups 128 --m 3 --seed 1;simcse_s1=--method simcse --seed 1;group_s1=--method wcse --bert-passes m+1 --perm none --num-groups 128 --m 1 --seed 1;sgw_m1_s1=--method wcse --bert-passes m+1 --perm per_view --num-groups 128 --m 1 --seed 1;pca_s1=--method wcse --whiten pca --bert-passes m+1 --perm none --num-groups 1 --m 1 --seed 1;zca_s1=--method wcse --whiten eigh --bert-passes m+1 --perm none --num-groups 1 --m 1 --seed 1"
+    bash jobs/run_c_train.sh;;
   *) echo "unknown JOB=$JOB"; exit 2;;
 esac
