@@ -1,0 +1,58 @@
+{
+  "bert_cls": {
+    "raw_stsb_dev": 26.73,
+    "pca_g768_wiki20k": 31.84,
+    "zca_g768_wiki20k": 31.84,
+    "group_g6_wiki20k": 32.41,
+    "group_g64_wiki20k": 33.48,
+    "sgw_g6_wiki20k": 32.24,
+    "pca_g768_batch64": 32.66,
+    "zca_g768_batch64": 33.33,
+    "group_g6_batch64": 32.34,
+    "axis_stability_pca_b64": -0.0042,
+    "axis_stability_zca_b64": 0.7631,
+    "axis_stability_group6_b64": 0.9549
+  },
+  "bert_avgfl": {
+    "raw_stsb_dev": 64.1,
+    "pca_g768_wiki20k": 64.01,
+    "zca_g768_wiki20k": 64.01,
+    "group_g6_wiki20k": 65.43,
+    "group_g64_wiki20k": 65.36,
+    "sgw_g6_wiki20k": 65.21,
+    "pca_g768_batch64": 65.18,
+    "zca_g768_batch64": 65.17,
+    "group_g6_batch64": 65.38,
+    "axis_stability_pca_b64": 0.0014,
+    "axis_stability_zca_b64": 0.8006,
+    "axis_stability_group6_b64": 0.9557
+  },
+  "simcse": {
+    "raw_stsb_dev": 79.99,
+    "pca_g768_wiki20k": 71.31,
+    "zca_g768_wiki20k": 71.31,
+    "group_g6_wiki20k": 79.46,
+    "group_g64_wiki20k": 78.63,
+    "sgw_g6_wiki20k": 79.45,
+    "pca_g768_batch64": 78.07,
+    "zca_g768_batch64": 78.12,
+    "group_g6_batch64": 79.41,
+    "axis_stability_pca_b64": 0.0027,
+    "axis_stability_zca_b64": 0.7262,
+    "axis_stability_group6_b64": 0.9544
+  },
+  "wcse_cbp": {
+    "raw_stsb_dev": 82.75,
+    "pca_g768_wiki20k": 69.31,
+    "zca_g768_wiki20k": 69.31,
+    "group_g6_wiki20k": 80.9,
+    "group_g64_wiki20k": 79.73,
+    "sgw_g6_wiki20k": 80.93,
+    "pca_g768_batch64": 78.9,
+    "zca_g768_batch64": 78.55,
+    "group_g6_batch64": 80.92,
+    "axis_stability_pca_b64": 0.0002,
+    "axis_stability_zca_b64": 0.674,
+    "axis_stability_group6_b64": 0.9575
+  }
+}
