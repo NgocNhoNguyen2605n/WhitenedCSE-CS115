@@ -1,7 +1,7 @@
 # Giai đoạn B — Chấm lại các mô hình có sẵn và phân tích hình học embedding
 
 **Chạy:** 30/11/2026.
-- Kaggle 2×T4, các bản v8 (main), v9 (hoaithu), v10 (khanghunter) của notebook `nnnho2605/whitenedcse-cs115`, commit `50b9d98`.
+- Kaggle 2×T4, các bản v8–v10 của notebook `nnnho2605/whitenedcse-cs115`, commit `50b9d98`.
 - SentEval bản sửa của SimCSE (commit `102d450`), mode test. MTEB `2.27.14`.
 - Artifact nằm ở release [`b-eval`](https://github.com/NgocNhoNguyen2605n/WhitenedCSE-CS115/releases/tag/b-eval): 6 file tar, mỗi file gồm kết quả, embedding, meta và log.
 - Phân tích hình học: `python experiments/B_mo_hinh_co_san/analyze.py outputs/b_eval` (CPU, khoảng 45 giây) → `ket_qua_b.json`, `figures/B_pho_tri_rieng.png`.

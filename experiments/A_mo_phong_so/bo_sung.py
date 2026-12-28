@@ -16,7 +16,7 @@ from scipy.stats import rankdata
 from run import FIG, ROOT, Population, inv_sqrt_psd, l2n, orth, plt, sgw
 
 SEED = 2023
-EMBEDDINGS = Path("/Users/nho/Documents/NCKH /WhitenedCSE/outputs/b_eval")
+EMBEDDINGS = Path(__file__).resolve().parents[2] / "outputs" / "b_eval"
 VARIANTS = ("bert_cls", "bert_avgfl", "bert_whiten", "simcse", "wcse_cbp", "wcse_cls")
 COMPARISONS = (
     ("wcse_cbp", "simcse"), ("wcse_cls", "simcse"),

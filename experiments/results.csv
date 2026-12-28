@@ -5,3 +5,13 @@ run_id,date,stage,variant,model,pooling,sts_avg,transfer_avg,source,note
 2026-11-30_b-eval,2026-11-30,B,simcse,princeton-nlp/unsup-simcse-bert-base-uncased@218baf6b,cls_before_pooler,76.25,85.82,kaggle:nnnho2605/whitenedcse-cs115 v9 (commit 50b9d98),MTEB6 avg 56.17; release b-eval
 2026-11-30_b-eval,2026-11-30,B,wcse_cbp,SupstarZh/whitenedcse-bert-base@00fc045d,cls_before_pooler,78.51,85.93,kaggle:nnnho2605/whitenedcse-cs115 v10 (commit 50b9d98),MTEB6 avg 59.48; release b-eval
 2026-11-30_b-eval,2026-11-30,B,wcse_cls,SupstarZh/whitenedcse-bert-base@00fc045d,cls,78.22,85.2,kaggle:nnnho2605/whitenedcse-cs115 v10 (commit 50b9d98),MTEB6 avg 58.35; release b-eval
+2026-12-23_c-train-v14,2026-12-23,C,simcse_s1,bert-base-uncased,cls_before_pooler,75.57,,kaggle:nnnho2605/whitenedcse-cs115 v14 (commit 608cea6),Wiki-1M 1 epoch b64 lr3e-5 seed1; best_step 2625
+2026-12-23_c-train-v14,2026-12-23,C,pca_s1,bert-base-uncased,cls_before_pooler,NaN,,kaggle:nnnho2605/whitenedcse-cs115 v14 (commit 608cea6),Nonfinite loss at step 64
+2026-12-23_c-train-v14,2026-12-23,C,zca_s1,bert-base-uncased,cls_before_pooler,73.47,,kaggle:nnnho2605/whitenedcse-cs115 v14 (commit 608cea6),Full ZCA k=1 b64 lr3e-5 seed1; whiten_err 26.55
+2026-12-23_c-train-v14,2026-12-23,C,group_s1,bert-base-uncased,cls_before_pooler,75.95,,kaggle:nnnho2605/whitenedcse-cs115 v14 (commit 608cea6),Group-ZCA k=128 m=1 b64 lr3e-5 seed1
+2026-12-23_c-train-v14,2026-12-23,C,sgw_m1_s1,bert-base-uncased,cls_before_pooler,75.65,,kaggle:nnnho2605/whitenedcse-cs115 v14 (commit 608cea6),SGW k=128 m=1 perm=per_view b64 lr3e-5 seed1
+2026-12-23_c-train-v14,2026-12-23,C,wcse_s1,bert-base-uncased,cls_before_pooler,52.23,,kaggle:nnnho2605/whitenedcse-cs115 v14 (commit 608cea6),SGW k=128 m=3 bert_passes=1 b64 lr3e-5 seed1
+2026-12-27_c-train-m3,2026-12-27,C,sgw_m3_b64_s1,bert-base-uncased,cls_before_pooler,77.24,,modal:L4 (commit 38e3f01),SGW k=128 m=3+Dropout b64 lr3e-5 seed1; best_step 1750
+2026-12-27_c-train-m3,2026-12-27,C,group_m3_b64_s1,bert-base-uncased,cls_before_pooler,77.21,,modal:L4 (commit 38e3f01),Group k=128 m=3+Dropout b64 lr3e-5 seed1; best_step 1750
+2026-12-27_c-train-m3,2026-12-27,C,sgw_m3_b128_s1,bert-base-uncased,cls_before_pooler,75.87,,modal:L4 (commit 38e3f01),SGW k=128 m=3+Dropout b128 lr1e-5 seed1; best_step 3875
+2026-12-27_c-train-m3,2026-12-27,C,group_m3_b128_s1,bert-base-uncased,cls_before_pooler,77.13,,modal:L4 (commit 38e3f01),Group k=128 m=3+Dropout b128 lr1e-5 seed1; best_step 3500
