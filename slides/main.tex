@@ -589,24 +589,24 @@ Embeddings}
     \section{Kết quả thực nghiệm}
   
 \begin{frame}{Bộ dữ liệu thực nghiệm}
-  \small
-  \begin{block}{Huấn luyện tự giám sát}
+  \footnotesize
+  \begin{block}{Huấn luyện tự giám sát: Wiki-1M}
     \begin{itemize}\setlength{\itemsep}{1.5pt}
-      \item Dùng \textbf{Wiki-1M}: $1\,000\,000$ câu tiếng Anh lấy ngẫu nhiên từ Wikipedia, hoàn toàn không có nhãn.
-      \item Mô hình học $1$ epoch với batch $N = 64$, $\text{lr} = 3\times 10^{-5}$.
+      \item Gồm $1\,000\,000$ câu tiếng Anh rút ngẫu nhiên từ Wikipedia, hoàn toàn không có nhãn; huấn luyện $1$ epoch với batch $N = 64$, $\text{lr} = 3\times 10^{-5}$.
+      \item \textbf{Ý nghĩa:} cung cấp nguồn văn bản đa dạng chủ đề để mô hình tự học cách biểu diễn và dàn đều vector câu mà không cần tốn công gán nhãn thủ công.
     \end{itemize}
   \end{block}
 
-  \vspace{0.5mm}
-  \begin{block}{Đánh giá trên 7 bộ STS}
+  \vspace{-1.5mm}
+  \begin{block}{Đánh giá trên 7 bộ STS --- Semantic Textual Similarity}
     \begin{itemize}\setlength{\itemsep}{1.5pt}
-      \item Gồm \texttt{STS12--16} từ cuộc thi SemEval, \texttt{STS-B} và \texttt{SICK-R}.
-      \item Mỗi mẫu kiểm tra là một cặp câu $(x_1, x_2)$ kèm điểm tương đồng do người thật chấm từ $0$ đến $5$ (riêng \texttt{SICK-R} theo thang $1\text{--}5$):
+      \item \textbf{STS} viết tắt của \emph{Semantic Textual Similarity} --- đo mức độ tương đồng ngữ nghĩa giữa hai câu, dùng để kiểm chứng vector học được có khớp với cảm nhận giống--khác của con người hay không.
+      \item Gồm \texttt{STS12--16} từ SemEval, \texttt{STS-B} và \texttt{SICK-R}. Mỗi mẫu là cặp câu $(x_1, x_2)$ kèm điểm người chấm từ $0$ đến $5$, riêng \texttt{SICK-R} từ $1$ đến $5$:
     \end{itemize}
-    \vspace{0mm}
+    \vspace{-1mm}
     \begin{center}
       \scriptsize
-      \setlength{\tabcolsep}{1.8pt}
+      \setlength{\tabcolsep}{2.2pt}
       \begin{tabular}{@{}llc@{}}
         \toprule
         Câu $x_1$ & Câu $x_2$ & Điểm người chấm \\
